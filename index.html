@@ -41,15 +41,21 @@ p{max-width:52ch;opacity:.86}p+p{margin-top:.9rem}
 /* nav */
 .nav{position:fixed;inset:0 0 auto;z-index:60;display:flex;align-items:center;justify-content:space-between;padding:1.2rem var(--pad);border-bottom:1px solid rgba(248,245,237,.12);transition:background .4s,padding .4s,box-shadow .4s}
 .nav.solid{background:rgba(10,10,9,.96);padding-block:.75rem;box-shadow:0 10px 30px rgba(0,0,0,.25);backdrop-filter:blur(10px)}
-.logo{font:400 2rem var(--script);text-decoration:none;transition:transform .3s,color .3s}.logo:hover{transform:scale(1.03)}
+.logo{font:400 2rem var(--script);text-decoration:none;transition:transform .3s,color .3s;position:relative;z-index:5}.logo:hover{transform:scale(1.03)}
 .logo span{font:700 1.2rem Amiri,serif;color:var(--gold);margin-left:.55rem}
-.menu{display:flex;gap:2.2rem;font-size:.78rem}
+.menu{display:flex;gap:2.2rem;font-size:.78rem;align-items:center}
 .menu a{text-decoration:none;opacity:.88;position:relative;padding:.2rem 0;transition:color .3s,opacity .3s}
 .menu a::after{content:"";position:absolute;left:0;bottom:-2px;width:100%;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
 .menu a:hover{color:var(--gold);opacity:1}.menu a:hover::after{transform:scaleX(1)}
-.book{font-size:.8rem;text-decoration:none;border-bottom:1px solid rgba(244,236,223,.6);padding-bottom:2px;transition:color .3s,border-color .3s,transform .3s}.book::after{content:" ↗";display:inline-block;transition:transform .3s}
+.mobile-book{display:none}
+.book{font-size:.8rem;text-decoration:none;border-bottom:1px solid rgba(244,236,223,.6);padding-bottom:2px;transition:color .3s,border-color .3s,transform .3s;white-space:nowrap}.book::after{content:" ↗";display:inline-block;transition:transform .3s}
 .book:hover{color:var(--gold);border-color:var(--gold)}.book:hover::after{transform:translate(3px,-3px)}
-.burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer;position:relative}.burger i{display:block;width:24px;height:1.5px;background:var(--cream);margin:6px auto;transition:transform .3s,opacity .3s}
+.burger{display:none;background:none;border:0;width:46px;height:46px;cursor:pointer;position:relative;z-index:5;padding:0;margin-right:-6px;border-radius:4px}
+.burger span{display:block;width:24px;height:1.5px;background:var(--cream);margin:5px auto;transition:transform .3s ease,opacity .25s ease;border-radius:2px}
+.burger:hover span{background:var(--gold)}
+.burger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
 
 /* buttons */
 .btn{display:inline-block;margin-top:1.4rem;margin-right:.8rem;padding:.9rem 1.8rem;background:var(--gold);color:var(--em);text-decoration:none;font-weight:600;font-size:.8rem;letter-spacing:.04em;border:1px solid var(--gold);transition:transform .3s var(--ease),box-shadow .3s,background .3s,color .3s;cursor:pointer}
@@ -183,10 +189,39 @@ form button:active{transform:translateY(0)}
 .center .divider{margin:1.2rem auto 0}
 
 @media(max-width:960px){
-  .burger{display:block;z-index:2}
-  .menu{position:fixed;inset:0;flex-direction:column;justify-content:center;align-items:center;gap:1.8rem;background:rgba(10,10,9,.98);font-size:1.2rem;transform:translateX(100%);transition:transform .45s var(--ease);backdrop-filter:blur(10px)}
-  .menu.open{transform:none}
+  .burger{display:inline-flex;flex-direction:column;justify-content:center;align-items:center}
+  .menu{
+    position:fixed;inset:0;
+    flex-direction:column;justify-content:center;align-items:center;gap:1.2rem;
+    background:rgba(10,10,9,.97);
+    font-size:1.05rem;
+    transform:translateX(100%);
+    opacity:0;
+    pointer-events:none;
+    transition:transform .45s var(--ease), opacity .35s ease;
+    backdrop-filter:blur(12px);
+    padding:6rem 1.5rem 2rem;
+    overflow-y:auto;
+  }
+  .menu.open{transform:none;opacity:1;pointer-events:auto}
+  .menu a{opacity:1;padding:.6rem 0;font-weight:400;letter-spacing:.02em}
   .menu a::after{display:none}
+  .menu a:hover{color:var(--gold)}
+  .mobile-book{
+    display:inline-block;
+    margin-top:1rem;
+    padding:.95rem 1.8rem;
+    background:var(--gold);
+    color:var(--em) !important;
+    font-weight:600;
+    font-size:.85rem;
+    letter-spacing:.04em;
+    border:1px solid var(--gold);
+    min-width:220px;
+    text-align:center;
+    transition:transform .3s,background .3s,box-shadow .3s;
+  }
+  .mobile-book:hover{transform:translateY(-2px);background:var(--gold2)}
   .book.nav-book{display:none}
   .hero .side{position:static;text-align:left;margin:1.8rem 0 0;max-width:420px}
   .hero .cta{position:static;margin-top:1.8rem;flex-wrap:wrap}
@@ -216,10 +251,18 @@ form button:active{transform:translateY(0)}
 <header class="nav" id="nav">
   <a class="logo" href="#top">Darna<span lang="ar">دارنا</span></a>
   <nav class="menu" id="menu">
-    <a href="#top">Home</a><a href="#story">Our story</a><a href="#menu-sec">Menu</a><a href="#recipes">Recipes</a><a href="#reviews">Reviews</a><a href="#visit">Visit</a>
+    <a href="#top">Home</a>
+    <a href="#story">Our story</a>
+    <a href="#menu-sec">Menu</a>
+    <a href="#recipes">Recipes</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#visit">Visit</a>
+    <a class="mobile-book" href="#reserve">Book a table</a>
   </nav>
   <a class="book nav-book" href="#reserve">Book a table</a>
-  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+    <span></span><span></span><span></span>
+  </button>
 </header>
 
 <main id="top">
@@ -426,9 +469,16 @@ const sc=()=>{
 };
 addEventListener("scroll",sc,{passive:true}); sc();
 
-const tg=o=>{menu.classList.toggle("open",o); bg.setAttribute("aria-expanded",o); document.body.style.overflow=o?"hidden":"";};
+const tg=o=>{
+  menu.classList.toggle("open",o);
+  bg.classList.toggle("open",o);
+  bg.setAttribute("aria-expanded",String(o));
+  bg.setAttribute("aria-label", o ? "Close menu" : "Open menu");
+  document.body.style.overflow=o?"hidden":"";
+};
 bg.onclick=()=>tg(!menu.classList.contains("open"));
-$$("a",menu).forEach(a=>a.onclick=()=>tg(false));
+$$("a",menu).forEach(a=>a.addEventListener("click",()=>tg(false)));
+addEventListener("resize",()=>{ if(window.innerWidth>960 && menu.classList.contains("open")) tg(false); });
 
 // Reveal on scroll
 const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in"); io.unobserve(x.target);}}),{threshold:.12});
