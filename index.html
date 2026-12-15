@@ -1024,14 +1024,15 @@ function applyLang(){
   const back=document.getElementById('dishBack'); if(back) back.textContent=t('back_menu');
   // contact links
   const waMsg = LANG==='fr' ? 'Bonjour Darna, j\'ai une question.' : 'Hello Darna, I have a question.';
-  const orderMsg = LANG==='fr' ? 'Bonjour Darna, je souhaite commander un plat qui n\'est pas au menu : ' : 'Hello Darna, I’d like to order a dish that isn’t on the menu: ';
+  const orderMsg = LANG==='fr' ? "Bonjour Darna, je souhaite commander un plat qui n'est pas au menu : " : "Hello Darna, I'd like to order a dish that isn't on the menu: ";
   const fw=document.getElementById('fw'); const fwa=document.getElementById('fwa'); if(fw) fw.href=wa(waMsg); if(fwa) fwa.href=wa(waMsg);
   const orderWa=document.getElementById('orderWa'); if(orderWa) orderWa.href=wa(orderMsg);
   // guests select
-  if(typeof f!=='undefined' && f.g){
-    const v=f.g.value;
-    [...f.g.options].forEach(o=>{ if(o.value==="12") o.text = (LANG==='fr' ? '12 ou plus' : '12 or more'); });
-    f.g.value=v;
+  const guestSelect=document.querySelector('#rf select[name="g"]');
+  if(guestSelect){
+    const v=guestSelect.value;
+    [...guestSelect.options].forEach(o=>{ if(o.value==="12") o.text = (LANG==='fr' ? '12 ou plus' : '12 or more'); });
+    guestSelect.value=v;
   }
 }
 document.getElementById('langToggle').addEventListener('click', ()=>{ LANG = LANG==='en' ? 'fr' : 'en'; applyLang(); });
