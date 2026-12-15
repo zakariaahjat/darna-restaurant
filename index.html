@@ -125,6 +125,23 @@ h3{font-weight:400;font-size:1.3rem;margin-top:2.2rem;letter-spacing:.01em}
 .badge{display:inline-flex;align-items:center;gap:.6rem;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem}
 .badge::before{content:"";width:26px;height:1px;background:var(--gold)}
 
+/* find us / map */
+.find-us{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(1.5rem,4vw,3rem);align-items:stretch;margin-top:clamp(2.5rem,5vw,4.5rem)}
+.find-card{background:rgba(255,255,255,.03);border:1px solid rgba(248,245,237,.08);padding:clamp(1.4rem,3vw,2.2rem)}
+.find-details{margin:1.5rem 0 1.8rem;border-top:1px solid rgba(248,245,237,.1)}
+.find-row{display:grid;grid-template-columns:90px 1fr;gap:1rem;padding:.9rem 0;border-bottom:1px solid rgba(248,245,237,.08);font-size:.86rem;align-items:start}
+.find-label{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);padding-top:.2rem}
+.find-row a{text-decoration:none;border-bottom:1px solid rgba(244,236,223,.35)}
+.find-row a:hover{color:var(--gold)}
+.map-wrap{position:relative;min-height:420px;border:1px solid rgba(248,245,237,.1);overflow:hidden;background:#1a1917;box-shadow:0 20px 50px rgba(0,0,0,.2)}
+.map-top{position:absolute;top:1rem;left:1rem;z-index:2;display:flex;align-items:center;gap:.7rem;background:rgba(10,10,9,.78);backdrop-filter:blur(8px);padding:.8rem 1rem;border:1px solid rgba(248,245,237,.12);color:var(--cream)}
+.map-pin{width:12px;height:12px;background:var(--gold);border-radius:50%;box-shadow:0 0 0 6px rgba(197,164,109,.18);flex:none}
+.map-title{font-weight:600;font-size:.9rem}
+.map-sub{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-left:.2rem}
+.map-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(.15) saturate(.9) contrast(1.02)}
+@media(max-width:960px){.find-us{grid-template-columns:1fr}.map-wrap{min-height:380px}}
+@media(max-width:560px){.find-row{grid-template-columns:1fr;gap:.25rem}.map-wrap{min-height:320px}.map-top{right:1rem;flex-wrap:wrap}}
+
 /* carousel */
 .head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:2.2rem;gap:1rem}
 .arrows button{width:46px;height:46px;margin-left:.55rem;border-radius:50%;border:1px solid rgba(248,245,237,.4);background:transparent;color:inherit;font-size:1.2rem;cursor:pointer;transition:all .3s var(--ease)}
@@ -370,6 +387,7 @@ body.modal-open .fab{opacity:0;pointer-events:none;transform:translateY(16px)}
     <a href="#recipes">Recipes</a>
     <a href="#reviews">Reviews</a>
     <a href="#visit">Visit</a>
+    <a href="#find-us">Find us</a>
     <a class="mobile-book" href="#reserve">Book a table</a>
   </nav>
   <a class="book nav-book" href="#reserve">Book a table</a>
@@ -458,7 +476,26 @@ body.modal-open .fab{opacity:0;pointer-events:none;transform:translateY(16px)}
       <a class="btn" id="orderWa" target="_blank" rel="noopener" href="#">Order on WhatsApp</a>
       <a class="btn outline" id="dir" target="_blank" rel="noopener" href="#">Get directions</a>
     </div>
-  </div></section>
+  </div>
+  <div class="wrap find-us rv" id="find-us">
+    <div class="find-card">
+      <p class="badge">Find us</p>
+      <h2>Come visit Darna</h2>
+      <p class="script">Easy to find, hard to forget</p>
+      <p>Find us on Google Maps and come straight to our table. Tap the button for directions.</p>
+      <div class="find-details">
+        <div class="find-row"><span class="find-label">Restaurant</span><strong>Darna <span lang="ar" style="font-family:Amiri,serif;color:#8a6538">دارنا</span></strong></div>
+        <div class="find-row"><span class="find-label">Phone</span><a id="mapPhone" href="#"></a></div>
+        <div class="find-row"><span class="find-label">Hours</span><span>Mon–Thu 12:00–23:00 · Fri–Sat 12:00–00:00 · Sun 12:00–22:00</span></div>
+      </div>
+      <a class="btn" id="mapOpen" target="_blank" rel="noopener" href="#">Open in Google Maps</a>
+    </div>
+    <div class="map-wrap">
+      <div class="map-top"><span class="map-pin" aria-hidden="true"></span><span class="map-title">Darna <span lang="ar" style="font-family:Amiri,serif">دارنا</span></span><span class="map-sub">Our location</span></div>
+      <iframe id="mapFrame" title="Darna location on Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+    </div>
+  </div>
+  </section>
 
   <section class="sec rec" id="reviews"><div class="wrap" style="display:block">
     <div class="head">
@@ -592,6 +629,7 @@ body.modal-open .fab{opacity:0;pointer-events:none;transform:translateY(16px)}
 const CONFIG={
   phone:"+212 6 00 00 00 00", tel:"+212600000000", wa:"212600000000",
   maps:"https://www.google.com/maps/search/?api=1&query=Darna+restaurant",
+  mapQuery:"Darna restaurant",
   google:"#", instagram:"#",
   images:{
     // High-quality restaurant/food photos (Unsplash). Replace with your own anytime.
@@ -759,6 +797,9 @@ $("#fw").href=$("#fwa").href=wa("Hello Darna, I have a question.");
 $("#orderWa").href=wa("Hello Darna, I’d like to order a dish that isn’t on the menu: ");
 $("#dir").href=$("#fdir").href=CONFIG.maps;
 $("#gl").href=CONFIG.google; $("#ig").href=CONFIG.instagram;
+const mapPhone=$("#mapPhone"); if(mapPhone){ mapPhone.textContent=CONFIG.phone; mapPhone.href="tel:"+CONFIG.tel; }
+const mapOpen=$("#mapOpen"); if(mapOpen){ mapOpen.href=CONFIG.maps; }
+const mapFrame=$("#mapFrame"); if(mapFrame){ mapFrame.src="https://www.google.com/maps?q="+encodeURIComponent(CONFIG.mapQuery)+"&output=embed"; }
 
 // Nav behavior
 const nav=$("#nav"), menu=$("#menu"), bg=$("#burger"), heroImg=$(".hero>img");
