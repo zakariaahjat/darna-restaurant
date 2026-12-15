@@ -97,7 +97,7 @@ h3{font-weight:400;font-size:1.3rem;margin-top:2.2rem;letter-spacing:.01em}
 .card:nth-child(5){animation-delay:.2s}.card:nth-child(6){animation-delay:.25s}.card:nth-child(7){animation-delay:.3s}.card:nth-child(8){animation-delay:.35s}
 @keyframes cardIn{from{opacity:0;transform:translateY(22px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
 .card .ph{aspect-ratio:1/1.08;cursor:zoom-in;border-radius:2px}
-.card .ph::before{content:"View dish";position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-40%);color:var(--cream);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;padding:.7rem 1.1rem;border:1px solid rgba(244,236,223,.7);opacity:0;transition:all .4s var(--ease);white-space:nowrap}
+.card .ph::before{content:"View details";position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-40%);color:var(--cream);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;padding:.7rem 1.1rem;border:1px solid rgba(244,236,223,.7);opacity:0;transition:all .4s var(--ease);white-space:nowrap}
 .card .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,9,.55),rgba(10,10,9,.1));opacity:0;transition:opacity .4s}
 .card:hover .ph::before{opacity:1;transform:translate(-50%,-50%)}.card:hover .ph::after{opacity:1}
 .card:hover img{transform:scale(1.08);filter:brightness(.82)}
@@ -170,6 +170,48 @@ form button:active{transform:translateY(0)}
 .fab a{padding:.8rem 1.3rem;font-size:.78rem;font-weight:600;text-decoration:none;background:var(--cream);color:var(--em);box-shadow:0 8px 24px rgba(0,0,0,.3);transition:all .3s var(--ease);letter-spacing:.02em}
 .fab a:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,0,0,.35)}
 .fab a+a{background:var(--gold)}.fab a+a:hover{background:var(--gold2)}
+
+/* dish modal */
+.dish-modal{position:fixed;inset:0;z-index:110;display:grid;place-items:center;padding:clamp(.75rem,2vw,1.5rem);background:rgba(10,10,9,.78);backdrop-filter:blur(8px);overflow-y:auto}
+.dish-modal[hidden]{display:none}
+.dish-panel{position:relative;width:min(1220px,100%);background:#141311;color:var(--cream);border:1px solid rgba(248,245,237,.1);box-shadow:0 30px 100px rgba(0,0,0,.45);animation:panelIn .45s var(--ease);margin:auto}
+@keyframes panelIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.dish-close{position:sticky;top:.8rem;left:calc(100% - 3.6rem);margin:.8rem .8rem -3.2rem auto;z-index:5;width:48px;height:48px;border-radius:50%;border:1px solid rgba(248,245,237,.2);background:rgba(10,10,9,.55);color:var(--cream);font-size:1.8rem;cursor:pointer;display:grid;place-items:center;transition:all .3s}
+.dish-close:hover{background:var(--gold);color:var(--em);border-color:var(--gold);transform:scale(1.06)}
+.dish-layout{display:grid;grid-template-columns:1.05fr 1fr;min-height:560px}
+.dish-media{padding:1.2rem 1.2rem 1.4rem;border-right:1px solid rgba(248,245,237,.08);background:linear-gradient(180deg,#1a1917,#121110)}
+.dish-hero{aspect-ratio:4/4.8;border-radius:2px}
+.dish-hero img{transition:transform .6s var(--ease),opacity .35s ease}
+.dish-thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem;margin-top:.9rem}
+.dish-thumbs button{padding:0;border:2px solid transparent;background:none;cursor:pointer;aspect-ratio:1/1;overflow:hidden;opacity:.65;transition:all .3s;border-radius:2px}
+.dish-thumbs button img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.dish-thumbs button:hover{opacity:1;transform:translateY(-2px)}
+.dish-thumbs button:hover img{transform:scale(1.06)}
+.dish-thumbs button.active{border-color:var(--gold);opacity:1;box-shadow:0 8px 18px rgba(0,0,0,.25)}
+.dish-content{padding:clamp(1.5rem,3vw,3rem);max-height:86vh;overflow-y:auto}
+.dish-content h2{margin-top:.2rem;font-size:clamp(2rem,4vw,3.2rem)}
+.dish-meta{margin-top:.8rem;color:var(--gold);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;opacity:1;max-width:none}
+.dish-desc{margin-top:1.2rem;max-width:62ch;font-size:.98rem;line-height:1.9}
+.dish-block{margin-top:1.8rem;padding-top:1.4rem;border-top:1px solid rgba(248,245,237,.1)}
+.dish-block h3{margin:0 0 .7rem;font-size:1.05rem;font-weight:500;letter-spacing:.01em;color:var(--cream)}
+.dish-block p{max-width:62ch}
+.dish-steps{margin:.2rem 0 0 1.2rem;max-width:62ch;color:rgba(244,236,223,.88);line-height:1.9}
+.dish-steps li{margin:.55rem 0;padding-left:.35rem}
+.dish-steps li::marker{color:var(--gold);font-weight:600}
+.dish-actions{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:2rem;padding-bottom:.5rem}
+.dish-actions .btn{margin:0}
+.card{cursor:pointer}
+.card .ph{cursor:pointer}
+@media(max-width:960px){
+  .dish-layout{grid-template-columns:1fr;min-height:auto}
+  .dish-media{border-right:0;border-bottom:1px solid rgba(248,245,237,.08)}
+  .dish-content{max-height:none;overflow:visible}
+  .dish-hero{aspect-ratio:4/3.8}
+}
+@media(max-width:560px){
+  .dish-thumbs{grid-template-columns:repeat(4,1fr);gap:.5rem}
+  .dish-actions .btn{width:100%;text-align:center}
+}
 
 /* lightbox */
 .lb{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:rgba(0,0,0,.94);padding:1rem;backdrop-filter:blur(6px);animation:fade .3s ease}.lb[hidden]{display:none}
@@ -417,6 +459,36 @@ form button:active{transform:translateY(0)}
   <button class="n" aria-label="Next">&#8250;</button>
 </div>
 
+<div class="dish-modal" id="dishModal" hidden role="dialog" aria-modal="true" aria-label="Dish details">
+  <div class="dish-panel" role="document">
+    <button class="dish-close" id="dishClose" aria-label="Close dish details">&times;</button>
+    <div class="dish-layout">
+      <div class="dish-media">
+        <div class="dish-hero ph"><img id="dishHero" alt=""></div>
+        <div class="dish-thumbs" id="dishThumbs"></div>
+      </div>
+      <div class="dish-content">
+        <p class="badge">Dish details</p>
+        <h2 id="dishTitle"></h2>
+        <p class="dish-meta" id="dishMeta"></p>
+        <p class="dish-desc" id="dishDesc"></p>
+        <div class="dish-block">
+          <h3>The story behind it</h3>
+          <p id="dishStory"></p>
+        </div>
+        <div class="dish-block">
+          <h3>How to cook it</h3>
+          <ol class="dish-steps" id="dishSteps"></ol>
+        </div>
+        <div class="dish-actions">
+          <a class="btn" id="dishOrder" target="_blank" rel="noopener" href="#">Order this dish</a>
+          <button class="btn outline" id="dishBack" type="button">Back to menu</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <script>
 /* CONFIG: edit contact details and photos here. */
 const CONFIG={
@@ -440,16 +512,136 @@ const CONFIG={
   }
 };
 
-/* name, image, moods, price (MAD or null), tags */
+/* Dish menu data */
 const DISHES=[
-  ["Chicken tagine","tagineChicken","hearty",null,""],
-  ["Lamb tagine","tagineLamb","hearty",null,"Popular"],
-  ["Couscous","couscous","hearty warm",null,"G"],
-  ["Charcoal grill","grill","hearty",null,""],
-  ["Zaalouk & warm bread","zaalouk","light",null,"VG"],
-  ["Msemen & honey","msemen","sweet warm",35,"VGD"],
-  ["Orange & cinnamon","orange","sweet light",30,"V"],
-  ["Mint tea","tea","warm",null,"V"]
+  {
+    name:"Chicken tagine",
+    image:"tagineChicken",
+    moods:"hearty",
+    price:null,
+    tag:"",
+    desc:"A classic Moroccan comfort dish, slow-cooked in a clay tagine until the chicken is tender and the sauce is rich with spices, olives, and preserved lemon.",
+    story:"This tagine is the taste of family Sundays at Darna. Our grandmother used to prepare it early in the morning, letting the aroma fill the house while everyone gathered around the table. We keep her recipe alive by cooking it slowly, with patience and love.",
+    cook:["Marinate chicken with garlic, ginger, turmeric, cumin, salt, and olive oil.", "Sear the chicken lightly, then add onions, preserved lemon, and olives.", "Cover and cook slowly on low heat until tender and fragrant.", "Finish with fresh herbs and serve hot with warm bread."],
+    images:[
+      "https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1511690743698-d9d85f2fbf38?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=1200&q=80"
+    ]
+  },
+  {
+    name:"Lamb tagine",
+    image:"tagineLamb",
+    moods:"hearty",
+    price:null,
+    tag:"Popular",
+    desc:"Tender lamb simmered with warm spices, onions, and a deep savory sauce. A generous dish made for sharing and long conversations.",
+    story:"Lamb tagine was always reserved for special guests in our home. It represents generosity and celebration. At Darna, we cook it the same way: slowly, until the meat becomes soft and the flavors come together beautifully.",
+    cook:["Season lamb with cumin, paprika, ginger, garlic, and a pinch of saffron.", "Brown the meat, then add onions and a little water or broth.", "Simmer gently for hours until the lamb is melt-in-your-mouth tender.", "Garnish with toasted almonds or sesame and serve with bread or couscous."],
+    images:[
+      "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1603360946369-dc9bb6258143?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1200&q=80"
+    ]
+  },
+  {
+    name:"Couscous",
+    image:"couscous",
+    moods:"hearty warm",
+    price:null,
+    tag:"G",
+    desc:"Fluffy couscous served with seasonal vegetables, chickpeas, and a comforting broth. A true Moroccan family favorite.",
+    story:"In many Moroccan homes, couscous means togetherness. It’s the dish that brings everyone around one big plate. We serve it with that same spirit: generous, warm, and made to be shared.",
+    cook:["Steam couscous grains until light and fluffy.", "Cook vegetables and chickpeas in a spiced broth with turmeric and ginger.", "Prepare your meat or keep it vegetarian, depending on the day’s style.", "Plate couscous in a mound, top with vegetables, and ladle broth over it."],
+    images:[
+      "https://images.unsplash.com/photo-1541518763669-27fef04b14ea?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1200&q=80"
+    ]
+  },
+  {
+    name:"Charcoal grill",
+    image:"grill",
+    moods:"hearty",
+    price:null,
+    tag:"",
+    desc:"A smoky mix of grilled meats, marinated with simple spices and cooked over charcoal for a deep, irresistible flavor.",
+    story:"The grill reminds us of summer evenings and family gatherings, when the smell of charcoal meant everyone was about to eat well. At Darna, we keep that simple tradition: good fire, good meat, good company.",
+    cook:["Marinate meat with salt, pepper, paprika, cumin, garlic, and olive oil.", "Heat the charcoal until hot and glowing.", "Grill pieces slowly, turning for an even char and juicy center.", "Serve immediately with salad, bread, and a squeeze of lemon."],
+    images:[
+      "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=1200&q=80"
+    ]
+  },
+  {
+    name:"Zaalouk & warm bread",
+    image:"zaalouk",
+    moods:"light",
+    price:null,
+    tag:"VG",
+    desc:"Smoky roasted eggplant and tomatoes cooked with garlic, olive oil, and Moroccan spices. Perfect with warm bread.",
+    story:"Zaalouk is a humble dish with a big place in our kitchen. It was often the first thing on the table, served with fresh bread while the main dish was still cooking. Simple, healthy, and full of memories.",
+    cook:["Roast or grill eggplants until soft and smoky, then peel and mash.", "Cook tomatoes with garlic, paprika, cumin, olive oil, and salt.", "Add the eggplant and simmer until thick and flavorful.", "Drizzle olive oil on top and serve warm or cold with bread."],
+    images:[
+      "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1505576399279-565b52d4ac71?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1200&q=80"
+    ]
+  },
+  {
+    name:"Msemen & honey",
+    image:"msemen",
+    moods:"sweet warm",
+    price:35,
+    tag:"VGD",
+    desc:"Flaky Moroccan layered flatbread, served warm with honey and butter. Crispy outside, soft inside.",
+    story:"Msemen brings back mornings at home, when the dough was folded by hand and cooked on a hot pan while tea was brewing. It’s a taste of comfort, family, and slow mornings.",
+    cook:["Prepare a soft dough and let it rest.", "Fold and flatten the dough into thin layered squares.", "Cook on a hot pan until golden and flaky on both sides.", "Serve warm with honey, butter, or jam."],
+    images:[
+      "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1528207776546-365bb710ee93?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1484723091739-30a097e8f929?auto=format&fit=crop&w=1200&q=80"
+    ]
+  },
+  {
+    name:"Orange & cinnamon",
+    image:"orange",
+    moods:"sweet light",
+    price:30,
+    tag:"V",
+    desc:"Fresh orange slices topped with a touch of cinnamon and orange blossom. Light, refreshing, and naturally sweet.",
+    story:"This dessert is a simple Moroccan classic. After a rich meal, our family always served oranges with cinnamon — a refreshing finish that feels both light and special.",
+    cook:["Peel fresh oranges and slice them into rounds.", "Arrange beautifully on a plate.", "Sprinkle lightly with cinnamon and a little sugar if needed.", "Optionally add orange blossom water before serving chilled."],
+    images:[
+      "https://images.unsplash.com/photo-1547514701-42782101795e?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1611080626919-7cf5a9dbab5b?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1592187270271-9a4b84faa228?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?auto=format&fit=crop&w=1200&q=80"
+    ]
+  },
+  {
+    name:"Mint tea",
+    image:"tea",
+    moods:"warm",
+    price:null,
+    tag:"V",
+    desc:"Traditional Moroccan mint tea, poured high for a light foam. Sweet, fresh, and made for sharing.",
+    story:"Mint tea is more than a drink at Darna — it’s a welcome. In our home, offering tea means “sit down, relax, you are family.” Every glass carries that tradition.",
+    cook:["Rinse green tea with a little boiling water.", "Add fresh mint leaves and sugar to the pot.", "Pour in boiling water and let it steep briefly.", "Pour from a height into glasses to create the signature foam."],
+    images:[
+      "https://images.unsplash.com/photo-1571934811356-5cc061b6821f?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1594631252845-29fc4cc8cde9?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?auto=format&fit=crop&w=1200&q=80"
+    ]
+  }
 ];
 
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -501,23 +693,28 @@ $$("#hrs dd").forEach(d=>{if(d.dataset.d.includes(dy)){d.classList.add("t"); d.p
 
 // Menu + mood filter
 const grid=$("#grid"), chips=$("#chips");
-const TAG={V:"Vegetarian",G:"Gluten",N:"Nuts",D:"Dairy"};
+function dishMeta(d){
+  const tagText = d.tag === "Popular" ? "Popular pick" : (d.tag || "");
+  return [d.price ? d.price + " MAD" : "Ask for price", tagText].filter(Boolean).join(" · ");
+}
 function draw(m){
   chips.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.m===m)));
-  grid.replaceChildren(...DISHES.filter(d=>m==="all"||d[2].split(" ").includes(m)).map((d,idx)=>{
+  grid.replaceChildren(...DISHES.filter(d=>m==="all"||d.moods.split(" ").includes(m)).map((d,idx)=>{
     const f=document.createElement("figure");
     f.className="card";
     f.style.animationDelay = (idx * 0.05) + "s";
-    const tagText = d[4] === "Popular" ? "Popular pick" : (d[4] || "");
-    const displayMeta = [d[3] ? d[3] + " MAD" : "Ask for price", tagText].filter(Boolean).join(" · ");
+    f.tabIndex = 0;
+    f.setAttribute("role","button");
+    f.setAttribute("aria-label", `View details for ${d.name}`);
     f.innerHTML = `<div class="ph"><img alt="" loading="lazy"></div><figcaption><span class="name"></span><span class="meta"></span></figcaption>`;
     const img=$("img",f);
-    img.src=CONFIG.images[d[1]];
-    img.alt=d[0];
-    img.dataset.lb="";
+    img.src = CONFIG.images[d.image] || d.images[0];
+    img.alt = d.name;
     img.onerror=()=>{img.style.opacity=.25;};
-    $(".name",f).textContent=d[0];
-    $(".meta",f).textContent=displayMeta;
+    $(".name",f).textContent=d.name;
+    $(".meta",f).textContent=dishMeta(d);
+    f.addEventListener("click", ()=>openDish(d));
+    f.addEventListener("keydown", (e)=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); openDish(d); }});
     return f;
   }));
 }
@@ -530,6 +727,53 @@ draw("all");
 const rail=$("#rail");
 $("#nx").onclick=()=>rail.scrollBy({left:340,behavior:"smooth"});
 $("#pv").onclick=()=>rail.scrollBy({left:-340,behavior:"smooth"});
+
+// Dish details modal
+const dishModal=$("#dishModal"), dishHero=$("#dishHero"), dishThumbs=$("#dishThumbs");
+const dishTitle=$("#dishTitle"), dishMetaEl=$("#dishMeta"), dishDesc=$("#dishDesc");
+const dishStory=$("#dishStory"), dishSteps=$("#dishSteps"), dishOrder=$("#dishOrder");
+let lastDishTrigger=null;
+function setDishImage(src,alt,btn){
+  dishHero.style.opacity="0";
+  const img=new Image();
+  img.onload=()=>{ dishHero.src=src; dishHero.alt=alt; dishHero.style.opacity="1"; };
+  img.src=src;
+  $$("#dishThumbs button").forEach(b=>b.classList.toggle("active", b===btn));
+}
+function openDish(d){
+  lastDishTrigger=document.activeElement;
+  dishTitle.textContent=d.name;
+  dishMetaEl.textContent=dishMeta(d);
+  dishDesc.textContent=d.desc;
+  dishStory.textContent=d.story;
+  dishSteps.replaceChildren(...d.cook.map(step=>{ const li=document.createElement("li"); li.textContent=step; return li; }));
+  dishOrder.href=wa(`Hello Darna, I’d like to order: ${d.name}`);
+  dishThumbs.replaceChildren(...d.images.map((src,i)=>{
+    const b=document.createElement("button");
+    b.type="button";
+    b.setAttribute("aria-label",`Show image ${i+1} for ${d.name}`);
+    b.innerHTML=`<img alt="" loading="lazy">`;
+    const im=$("img",b); im.src=src; im.alt=d.name+" photo "+(i+1);
+    b.onclick=()=>setDishImage(src, d.name, b);
+    if(i===0) b.classList.add("active");
+    return b;
+  }));
+  dishHero.src=d.images[0];
+  dishHero.alt=d.name;
+  dishHero.style.opacity="1";
+  dishModal.hidden=false;
+  document.body.style.overflow="hidden";
+  dishModal.scrollTop=0;
+  $("#dishClose").focus({preventScroll:true});
+}
+function closeDish(){
+  dishModal.hidden=true;
+  document.body.style.overflow="";
+  if(lastDishTrigger && lastDishTrigger.focus) lastDishTrigger.focus();
+}
+$("#dishClose").onclick=closeDish;
+$("#dishBack").onclick=()=>{ closeDish(); location.hash="#menu-sec"; };
+dishModal.addEventListener("click",e=>{ if(e.target===dishModal) closeDish(); });
 
 // Lightbox
 const lb=$("#lb"), li=$("img",lb); let L=[], c=0, from=null;
@@ -547,7 +791,18 @@ const cl=()=>{ lb.hidden=true; document.body.style.overflow=""; if(from && from.
 $(".x",lb).onclick=cl; $(".p",lb).onclick=()=>show(c-1); $(".n",lb).onclick=()=>show(c+1);
 lb.onclick=e=>{ if(e.target===lb) cl(); };
 addEventListener("keydown",e=>{
-  if(e.key==="Escape"){ tg(false); if(!lb.hidden) cl(); }
+  if(e.key==="Escape"){
+    tg(false);
+    if(!dishModal.hidden) closeDish();
+    if(!lb.hidden) cl();
+  }
+  if(!dishModal.hidden && (e.key==="ArrowLeft" || e.key==="ArrowRight")){
+    const btns=$$("#dishThumbs button");
+    if(!btns.length) return;
+    const active=btns.findIndex(b=>b.classList.contains("active"));
+    const next = e.key==="ArrowRight" ? (active+1)%btns.length : (active-1+btns.length)%btns.length;
+    btns[next].click();
+  }
   if(lb.hidden) return;
   if(e.key==="ArrowLeft") show(c-1);
   if(e.key==="ArrowRight") show(c+1);
