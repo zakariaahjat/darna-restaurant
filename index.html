@@ -234,10 +234,14 @@ body.modal-open .fab{opacity:0;pointer-events:none;transform:translateY(16px)}
 @media(max-width:960px){
   .nav{padding:1rem var(--pad)}
   .nav.solid,.nav.menu-open{background:rgba(10,10,9,.97);padding-block:.8rem}
+  .nav.menu-open{backdrop-filter:none;-webkit-backdrop-filter:none}
   .burger{display:inline-flex;flex-direction:column;justify-content:center;align-items:center;gap:5px}
   .burger span{margin:0}
   .menu{
     position:fixed;inset:0;
+    width:100%;
+    height:100dvh;
+    min-height:100dvh;
     display:flex;
     flex-direction:column;justify-content:flex-start;align-items:center;gap:0;
     background:rgba(10,10,9,.98);
@@ -247,7 +251,6 @@ body.modal-open .fab{opacity:0;pointer-events:none;transform:translateY(16px)}
     visibility:hidden;
     pointer-events:none;
     transition:transform .4s var(--ease), opacity .3s ease, visibility 0s linear .4s;
-    backdrop-filter:blur(12px);
     padding:calc(6.2rem + env(safe-area-inset-top)) 1.5rem calc(2rem + env(safe-area-inset-bottom));
     overflow-y:auto;
     -webkit-overflow-scrolling:touch;
@@ -320,7 +323,7 @@ body.modal-open .fab{opacity:0;pointer-events:none;transform:translateY(16px)}
 <body>
 <header class="nav" id="nav">
   <a class="logo" href="#top">Darna<span lang="ar">دارنا</span></a>
-  <nav class="menu" id="menu">
+  <nav class="menu" id="menu" aria-label="Main navigation">
     <a href="#top">Home</a>
     <a href="#story">Our story</a>
     <a href="#menu-sec">Menu</a>
