@@ -189,35 +189,46 @@ form button:active{transform:translateY(0)}
 .center .divider{margin:1.2rem auto 0}
 
 @media(max-width:960px){
-  .burger{display:inline-flex;flex-direction:column;justify-content:center;align-items:center}
+  .burger{display:inline-flex;flex-direction:column;justify-content:center;align-items:center;gap:5px}
+  .burger span{margin:0}
   .menu{
     position:fixed;inset:0;
-    flex-direction:column;justify-content:center;align-items:center;gap:1.2rem;
+    flex-direction:column;justify-content:flex-start;align-items:center;gap:.35rem;
     background:rgba(10,10,9,.97);
     font-size:1.05rem;
     transform:translateX(100%);
     opacity:0;
     pointer-events:none;
-    transition:transform .45s var(--ease), opacity .35s ease;
+    transition:transform .4s var(--ease), opacity .3s ease;
     backdrop-filter:blur(12px);
-    padding:6rem 1.5rem 2rem;
+    padding:calc(5.8rem + env(safe-area-inset-top)) 1.5rem 2.5rem;
     overflow-y:auto;
+    -webkit-overflow-scrolling:touch;
   }
   .menu.open{transform:none;opacity:1;pointer-events:auto}
-  .menu a{opacity:1;padding:.6rem 0;font-weight:400;letter-spacing:.02em}
+  .menu a{
+    opacity:1;
+    padding:.85rem 0;
+    font-weight:400;
+    letter-spacing:.02em;
+    width:min(100%, 320px);
+    text-align:center;
+    border-bottom:1px solid rgba(248,245,237,.08);
+  }
+  .menu a:last-child{border-bottom:0}
   .menu a::after{display:none}
   .menu a:hover{color:var(--gold)}
   .mobile-book{
     display:inline-block;
-    margin-top:1rem;
-    padding:.95rem 1.8rem;
+    margin-top:1.2rem;
+    padding:1rem 1.8rem;
     background:var(--gold);
     color:var(--em) !important;
     font-weight:600;
     font-size:.85rem;
     letter-spacing:.04em;
     border:1px solid var(--gold);
-    min-width:220px;
+    width:min(100%, 320px);
     text-align:center;
     transition:transform .3s,background .3s,box-shadow .3s;
   }
