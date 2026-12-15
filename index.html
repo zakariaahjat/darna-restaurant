@@ -49,6 +49,9 @@ p{max-width:54ch;opacity:.84}p+p{margin-top:1rem}
 .menu a::after{content:"";position:absolute;left:0;bottom:-2px;width:100%;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
 .menu a:hover{color:var(--gold);opacity:1}.menu a:hover::after{transform:scaleX(1)}
 .mobile-book{display:none}
+.nav-actions{display:flex;align-items:center;gap:1rem;position:relative;z-index:5}
+.lang-toggle{background:transparent;border:1px solid rgba(248,245,237,.28);color:var(--cream);font:600 .72rem var(--sans);letter-spacing:.1em;padding:.65rem .8rem;cursor:pointer;transition:all .3s;min-width:48px}
+.lang-toggle:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px)}
 .book{font-size:.8rem;text-decoration:none;border-bottom:1px solid rgba(244,236,223,.6);padding-bottom:2px;transition:color .3s,border-color .3s,transform .3s;white-space:nowrap}.book::after{content:" ↗";display:inline-block;transition:transform .3s}
 .book:hover{color:var(--gold);border-color:var(--gold)}.book:hover::after{transform:translate(3px,-3px)}
 .burger{display:none;background:none;border:0;width:46px;height:46px;cursor:pointer;position:relative;z-index:5;padding:0;margin-right:-6px;border-radius:4px}
@@ -93,7 +96,8 @@ h3{font-weight:400;font-size:1.3rem;margin-top:2.2rem;letter-spacing:.01em}
 .chips button:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px)}
 .chips button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--em);box-shadow:0 8px 20px rgba(197,164,109,.25);transform:translateY(-2px)}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
-.card{animation:cardIn .6s var(--ease) both;box-shadow:0 18px 40px rgba(0,0,0,.22);border:1px solid rgba(248,245,237,.06)}
+.card{animation:cardIn .6s var(--ease) both;box-shadow:0 18px 40px rgba(0,0,0,.22);border:1px solid rgba(248,245,237,.06);transition:transform .45s var(--ease), box-shadow .45s var(--ease)}
+.card:hover{transform:translateY(-10px);box-shadow:0 30px 70px rgba(0,0,0,.32)}
 .card:nth-child(2){animation-delay:.05s}.card:nth-child(3){animation-delay:.1s}.card:nth-child(4){animation-delay:.15s}
 .card:nth-child(5){animation-delay:.2s}.card:nth-child(6){animation-delay:.25s}.card:nth-child(7){animation-delay:.3s}.card:nth-child(8){animation-delay:.35s}
 @keyframes cardIn{from{opacity:0;transform:translateY(22px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
@@ -259,6 +263,13 @@ body.modal-open .fab{opacity:0;pointer-events:none;transform:translateY(16px)}
 .dish-steps li::marker{color:var(--gold);font-weight:600}
 .dish-actions{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:2rem;padding-bottom:.5rem}
 .dish-actions .btn{margin:0}
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-top:.8rem}
+.price-item{background:rgba(248,245,237,.04);border:1px solid rgba(248,245,237,.1);padding:1rem .8rem;text-align:center;transition:transform .3s,border-color .3s}
+.price-item:hover{transform:translateY(-4px);border-color:rgba(197,164,109,.45)}
+.price-size{display:block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:.25rem}
+.price-people{display:block;font-size:.76rem;opacity:.72;margin-bottom:.45rem}
+.price-val{display:block;font-size:1.05rem;color:var(--cream);letter-spacing:.02em}
+@media(max-width:560px){.price-grid{grid-template-columns:1fr}}
 .card{cursor:pointer}
 .card .ph{cursor:pointer}
 @media(max-width:960px){
@@ -382,19 +393,22 @@ body.modal-open .fab{opacity:0;pointer-events:none;transform:translateY(16px)}
 <header class="nav" id="nav">
   <a class="logo" href="#top">Darna<span lang="ar">دارنا</span></a>
   <nav class="menu" id="menu" aria-label="Main navigation">
-    <a href="#top">Home</a>
-    <a href="#story">Our story</a>
-    <a href="#menu-sec">Menu</a>
-    <a href="#recipes">Recipes</a>
-    <a href="#reviews">Reviews</a>
-    <a href="#visit">Visit</a>
-    <a href="#find-us">Find us</a>
-    <a class="mobile-book" href="#reserve">Book a table</a>
+    <a href="#top" data-i18n="home">Home</a>
+    <a href="#story" data-i18n="story">Our story</a>
+    <a href="#menu-sec" data-i18n="menu">Menu</a>
+    <a href="#recipes" data-i18n="recipes">Recipes</a>
+    <a href="#reviews" data-i18n="reviews">Reviews</a>
+    <a href="#visit" data-i18n="visit">Visit</a>
+    <a href="#find-us" data-i18n="findus">Find us</a>
+    <a class="mobile-book" href="#reserve" data-i18n="book_table">Book a table</a>
   </nav>
-  <a class="book nav-book" href="#reserve">Book a table</a>
-  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
-    <span></span><span></span><span></span>
-  </button>
+  <div class="nav-actions">
+    <button class="lang-toggle" id="langToggle" type="button" aria-label="Switch language">FR</button>
+    <a class="book nav-book" href="#reserve" data-i18n="nav_book">Book a table</a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
 </header>
 
 <main id="top">
@@ -652,14 +666,15 @@ const CONFIG={
 /* Dish menu data */
 const DISHES=[
   {
-    name:"Chicken tagine",
-    image:"tagineChicken",
-    moods:"hearty",
-    price:null,
-    tag:"",
+    name:"Chicken tagine", name_fr:"Tajine de poulet",
+    image:"tagineChicken", moods:"hearty", tag:"", tag_fr:"",
     desc:"A classic Moroccan comfort dish, slow-cooked in a clay tagine until the chicken is tender and the sauce is rich with spices, olives, and preserved lemon.",
+    desc_fr:"Un grand classique marocain, mijoté lentement dans un tajine en terre cuite jusqu'à ce que le poulet soit tendre et la sauce parfumée aux épices, olives et citron confit.",
     story:"This tagine is the taste of family Sundays at Darna. Our grandmother used to prepare it early in the morning, letting the aroma fill the house while everyone gathered around the table. We keep her recipe alive by cooking it slowly, with patience and love.",
-    cook:["Marinate chicken with garlic, ginger, turmeric, cumin, salt, and olive oil.", "Sear the chicken lightly, then add onions, preserved lemon, and olives.", "Cover and cook slowly on low heat until tender and fragrant.", "Finish with fresh herbs and serve hot with warm bread."],
+    story_fr:"Ce tajine rappelle les dimanches en famille chez Darna. Notre grand-mère le préparait tôt le matin, laissant son parfum remplir la maison pendant que tout le monde se réunissait autour de la table. Nous gardons sa recette vivante en la cuisinant lentement, avec patience et amour.",
+    cook:["Marinate chicken with garlic, ginger, turmeric, cumin, salt, and olive oil.","Sear the chicken lightly, then add onions, preserved lemon, and olives.","Cover and cook slowly on low heat until tender and fragrant.","Finish with fresh herbs and serve hot with warm bread."],
+    cook_fr:["Faites mariner le poulet avec ail, gingembre, curcuma, cumin, sel et huile d'olive.","Faites revenir légèrement le poulet, puis ajoutez oignons, citron confit et olives.","Couvrez et laissez mijoter à feu doux jusqu'à ce que ce soit tendre et parfumé.","Terminez avec des herbes fraîches et servez chaud avec du pain."],
+    prices:[{label:"Small",label_fr:"Petit",people:"2 people",people_fr:"2 personnes",price:70},{label:"Medium",label_fr:"Moyen",people:"4 people",people_fr:"4 personnes",price:120},{label:"Large",label_fr:"Grand",people:"6 people",people_fr:"6 personnes",price:180}],
     images:[
       "https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=1200&q=80",
       "https://images.unsplash.com/photo-1511690743698-d9d85f2fbf38?auto=format&fit=crop&w=1200&q=80",
@@ -668,14 +683,15 @@ const DISHES=[
     ]
   },
   {
-    name:"Lamb tagine",
-    image:"tagineLamb",
-    moods:"hearty",
-    price:null,
-    tag:"Popular",
+    name:"Lamb tagine", name_fr:"Tajine d'agneau",
+    image:"tagineLamb", moods:"hearty", tag:"Popular", tag_fr:"Populaire",
     desc:"Tender lamb simmered with warm spices, onions, and a deep savory sauce. A generous dish made for sharing and long conversations.",
+    desc_fr:"Agneau tendre mijoté avec des épices chaudes, des oignons et une sauce savoureuse. Un plat généreux fait pour être partagé.",
     story:"Lamb tagine was always reserved for special guests in our home. It represents generosity and celebration. At Darna, we cook it the same way: slowly, until the meat becomes soft and the flavors come together beautifully.",
-    cook:["Season lamb with cumin, paprika, ginger, garlic, and a pinch of saffron.", "Brown the meat, then add onions and a little water or broth.", "Simmer gently for hours until the lamb is melt-in-your-mouth tender.", "Garnish with toasted almonds or sesame and serve with bread or couscous."],
+    story_fr:"Le tajine d'agneau était réservé aux invités spéciaux dans notre maison. Il représente la générosité et la fête. Chez Darna, nous le cuisinons de la même manière : lentement, jusqu'à ce que la viande soit fondante.",
+    cook:["Season lamb with cumin, paprika, ginger, garlic, and a pinch of saffron.","Brown the meat, then add onions and a little water or broth.","Simmer gently for hours until the lamb is melt-in-your-mouth tender.","Garnish with toasted almonds or sesame and serve with bread or couscous."],
+    cook_fr:["Assaisonnez l'agneau avec cumin, paprika, gingembre, ail et une pincée de safran.","Faites dorer la viande, puis ajoutez les oignons et un peu d'eau ou de bouillon.","Laissez mijoter doucement pendant des heures jusqu'à ce que l'agneau soit très tendre.","Garnissez d'amandes grillées ou de sésame et servez avec du pain ou du couscous."],
+    prices:[{label:"Small",label_fr:"Petit",people:"2 people",people_fr:"2 personnes",price:90},{label:"Medium",label_fr:"Moyen",people:"4 people",people_fr:"4 personnes",price:160},{label:"Large",label_fr:"Grand",people:"6 people",people_fr:"6 personnes",price:240}],
     images:[
       "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1200&q=80",
       "https://images.unsplash.com/photo-1603360946369-dc9bb6258143?auto=format&fit=crop&w=1200&q=80",
@@ -684,14 +700,15 @@ const DISHES=[
     ]
   },
   {
-    name:"Couscous",
-    image:"couscous",
-    moods:"hearty warm",
-    price:null,
-    tag:"G",
+    name:"Couscous", name_fr:"Couscous",
+    image:"couscous", moods:"hearty warm", tag:"G", tag_fr:"G",
     desc:"Fluffy couscous served with seasonal vegetables, chickpeas, and a comforting broth. A true Moroccan family favorite.",
+    desc_fr:"Couscous léger servi avec des légumes de saison, des pois chiches et un bouillon réconfortant. Un vrai favori familial marocain.",
     story:"In many Moroccan homes, couscous means togetherness. It’s the dish that brings everyone around one big plate. We serve it with that same spirit: generous, warm, and made to be shared.",
-    cook:["Steam couscous grains until light and fluffy.", "Cook vegetables and chickpeas in a spiced broth with turmeric and ginger.", "Prepare your meat or keep it vegetarian, depending on the day’s style.", "Plate couscous in a mound, top with vegetables, and ladle broth over it."],
+    story_fr:"Dans beaucoup de foyers marocains, le couscous symbolise le partage. C'est le plat qui rassemble tout le monde autour d'un grand plat. Nous le servons dans le même esprit : généreux, chaleureux et fait pour être partagé.",
+    cook:["Steam couscous grains until light and fluffy.","Cook vegetables and chickpeas in a spiced broth with turmeric and ginger.","Prepare your meat or keep it vegetarian, depending on the day’s style.","Plate couscous in a mound, top with vegetables, and ladle broth over it."],
+    cook_fr:["Faites cuire les grains de couscous à la vapeur jusqu'à ce qu'ils soient légers.","Cuisez les légumes et pois chiches dans un bouillon épicé au curcuma et gingembre.","Ajoutez la viande ou gardez la version végétarienne selon le jour.","Dressez le couscous en dôme, ajoutez les légumes et arrosez de bouillon."],
+    prices:[{label:"Small",label_fr:"Petit",people:"2 people",people_fr:"2 personnes",price:60},{label:"Medium",label_fr:"Moyen",people:"4 people",people_fr:"4 personnes",price:110},{label:"Large",label_fr:"Grand",people:"6 people",people_fr:"6 personnes",price:170}],
     images:[
       "https://images.unsplash.com/photo-1541518763669-27fef04b14ea?auto=format&fit=crop&w=1200&q=80",
       "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=1200&q=80",
@@ -700,14 +717,15 @@ const DISHES=[
     ]
   },
   {
-    name:"Charcoal grill",
-    image:"grill",
-    moods:"hearty",
-    price:null,
-    tag:"",
+    name:"Charcoal grill", name_fr:"Grillades au charbon",
+    image:"grill", moods:"hearty", tag:"", tag_fr:"",
     desc:"A smoky mix of grilled meats, marinated with simple spices and cooked over charcoal for a deep, irresistible flavor.",
+    desc_fr:"Un assortiment fumé de viandes grillées, marinées avec des épices simples et cuites au charbon pour une saveur profonde et irrésistible.",
     story:"The grill reminds us of summer evenings and family gatherings, when the smell of charcoal meant everyone was about to eat well. At Darna, we keep that simple tradition: good fire, good meat, good company.",
-    cook:["Marinate meat with salt, pepper, paprika, cumin, garlic, and olive oil.", "Heat the charcoal until hot and glowing.", "Grill pieces slowly, turning for an even char and juicy center.", "Serve immediately with salad, bread, and a squeeze of lemon."],
+    story_fr:"Les grillades nous rappellent les soirées d'été et les réunions de famille, quand l'odeur du charbon annonçait un bon repas. Chez Darna, nous gardons cette tradition simple : bon feu, bonne viande, bonne compagnie.",
+    cook:["Marinate meat with salt, pepper, paprika, cumin, garlic, and olive oil.","Heat the charcoal until hot and glowing.","Grill pieces slowly, turning for an even char and juicy center.","Serve immediately with salad, bread, and a squeeze of lemon."],
+    cook_fr:["Marine la viande avec sel, poivre, paprika, cumin, ail et huile d'olive.","Chauffez le charbon jusqu'à ce qu'il soit bien rouge.","Grillez lentement les morceaux en les retournant pour une cuisson uniforme.","Servez immédiatement avec salade, pain et un filet de citron."],
+    prices:[{label:"Small",label_fr:"Petit",people:"2 people",people_fr:"2 personnes",price:80},{label:"Medium",label_fr:"Moyen",people:"4 people",people_fr:"4 personnes",price:150},{label:"Large",label_fr:"Grand",people:"6 people",people_fr:"6 personnes",price:220}],
     images:[
       "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1200&q=80",
       "https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?auto=format&fit=crop&w=1200&q=80",
@@ -716,14 +734,15 @@ const DISHES=[
     ]
   },
   {
-    name:"Zaalouk & warm bread",
-    image:"zaalouk",
-    moods:"light",
-    price:null,
-    tag:"VG",
+    name:"Zaalouk & warm bread", name_fr:"Zaalouk & pain chaud",
+    image:"zaalouk", moods:"light", tag:"VG", tag_fr:"VG",
     desc:"Smoky roasted eggplant and tomatoes cooked with garlic, olive oil, and Moroccan spices. Perfect with warm bread.",
+    desc_fr:"Aubergines fumées et tomates mijotées avec ail, huile d'olive et épices marocaines. Parfait avec du pain chaud.",
     story:"Zaalouk is a humble dish with a big place in our kitchen. It was often the first thing on the table, served with fresh bread while the main dish was still cooking. Simple, healthy, and full of memories.",
-    cook:["Roast or grill eggplants until soft and smoky, then peel and mash.", "Cook tomatoes with garlic, paprika, cumin, olive oil, and salt.", "Add the eggplant and simmer until thick and flavorful.", "Drizzle olive oil on top and serve warm or cold with bread."],
+    story_fr:"Le zaalouk est un plat simple qui a une grande place dans notre cuisine. C'était souvent la première chose sur la table, servie avec du pain frais pendant que le plat principal cuisait. Simple, sain et plein de souvenirs.",
+    cook:["Roast or grill eggplants until soft and smoky, then peel and mash.","Cook tomatoes with garlic, paprika, cumin, olive oil, and salt.","Add the eggplant and simmer until thick and flavorful.","Drizzle olive oil on top and serve warm or cold with bread."],
+    cook_fr:["Faites griller les aubergines jusqu'à ce qu'elles soient fondantes et fumées, puis épluchez et écrasez.","Faites cuire les tomates avec ail, paprika, cumin, huile d'olive et sel.","Ajoutez l'aubergine et laissez mijoter jusqu'à obtenir une texture épaisse.","Arrosez d'huile d'olive et servez chaud ou froid avec du pain."],
+    prices:[{label:"Small",label_fr:"Petit",people:"2 people",people_fr:"2 personnes",price:35},{label:"Medium",label_fr:"Moyen",people:"4 people",people_fr:"4 personnes",price:60},{label:"Large",label_fr:"Grand",people:"6 people",people_fr:"6 personnes",price:90}],
     images:[
       "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1200&q=80",
       "https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=1200&q=80",
@@ -732,14 +751,15 @@ const DISHES=[
     ]
   },
   {
-    name:"Msemen & honey",
-    image:"msemen",
-    moods:"sweet warm",
-    price:35,
-    tag:"VGD",
+    name:"Msemen & honey", name_fr:"Msemen & miel",
+    image:"msemen", moods:"sweet warm", tag:"VGD", tag_fr:"VGD",
     desc:"Flaky Moroccan layered flatbread, served warm with honey and butter. Crispy outside, soft inside.",
+    desc_fr:"Crêpe feuilletée marocaine, servie chaude avec miel et beurre. Croustillante à l'extérieur, moelleuse à l'intérieur.",
     story:"Msemen brings back mornings at home, when the dough was folded by hand and cooked on a hot pan while tea was brewing. It’s a taste of comfort, family, and slow mornings.",
-    cook:["Prepare a soft dough and let it rest.", "Fold and flatten the dough into thin layered squares.", "Cook on a hot pan until golden and flaky on both sides.", "Serve warm with honey, butter, or jam."],
+    story_fr:"Le msemen rappelle les matins à la maison, quand la pâte était pliée à la main et cuite sur une poêle chaude pendant que le thé infusait. Un goût de confort, de famille et de matins tranquilles.",
+    cook:["Prepare a soft dough and let it rest.","Fold and flatten the dough into thin layered squares.","Cook on a hot pan until golden and flaky on both sides.","Serve warm with honey, butter, or jam."],
+    cook_fr:["Préparez une pâte souple et laissez-la reposer.","Pliez et aplatissez la pâte en carrés feuilletés fins.","Faites cuire sur une poêle chaude jusqu'à ce qu'ils soient dorés.","Servez chaud avec du miel, du beurre ou de la confiture."],
+    prices:[{label:"Small",label_fr:"Petit",people:"2 pieces",people_fr:"2 pièces",price:25},{label:"Medium",label_fr:"Moyen",people:"4 pieces",people_fr:"4 pièces",price:45},{label:"Large",label_fr:"Grand",people:"6 pieces",people_fr:"6 pièces",price:65}],
     images:[
       "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1200&q=80",
       "https://images.unsplash.com/photo-1528207776546-365bb710ee93?auto=format&fit=crop&w=1200&q=80",
@@ -748,14 +768,15 @@ const DISHES=[
     ]
   },
   {
-    name:"Orange & cinnamon",
-    image:"orange",
-    moods:"sweet light",
-    price:30,
-    tag:"V",
+    name:"Orange & cinnamon", name_fr:"Orange & cannelle",
+    image:"orange", moods:"sweet light", tag:"V", tag_fr:"V",
     desc:"Fresh orange slices topped with a touch of cinnamon and orange blossom. Light, refreshing, and naturally sweet.",
+    desc_fr:"Tranches d'orange fraîche avec une touche de cannelle et de fleur d'oranger. Léger, rafraîchissant et naturellement sucré.",
     story:"This dessert is a simple Moroccan classic. After a rich meal, our family always served oranges with cinnamon — a refreshing finish that feels both light and special.",
-    cook:["Peel fresh oranges and slice them into rounds.", "Arrange beautifully on a plate.", "Sprinkle lightly with cinnamon and a little sugar if needed.", "Optionally add orange blossom water before serving chilled."],
+    story_fr:"Ce dessert est un classique marocain simple. Après un repas riche, notre famille servait toujours des oranges à la cannelle — une fin fraîche, légère et spéciale.",
+    cook:["Peel fresh oranges and slice them into rounds.","Arrange beautifully on a plate.","Sprinkle lightly with cinnamon and a little sugar if needed.","Optionally add orange blossom water before serving chilled."],
+    cook_fr:["Épluchez des oranges fraîches et coupez-les en rondelles.","Disposez-les joliment dans une assiette.","Saupoudrez légèrement de cannelle et un peu de sucre si besoin.","Ajoutez éventuellement de l'eau de fleur d'oranger avant de servir frais."],
+    prices:[{label:"Small",label_fr:"Petit",people:"1 person",people_fr:"1 personne",price:20},{label:"Medium",label_fr:"Moyen",people:"2 people",people_fr:"2 personnes",price:35},{label:"Large",label_fr:"Grand",people:"4 people",people_fr:"4 personnes",price:60}],
     images:[
       "https://images.unsplash.com/photo-1547514701-42782101795e?auto=format&fit=crop&w=1200&q=80",
       "https://images.unsplash.com/photo-1611080626919-7cf5a9dbab5b?auto=format&fit=crop&w=1200&q=80",
@@ -764,14 +785,15 @@ const DISHES=[
     ]
   },
   {
-    name:"Mint tea",
-    image:"tea",
-    moods:"warm",
-    price:null,
-    tag:"V",
+    name:"Mint tea", name_fr:"Thé à la menthe",
+    image:"tea", moods:"warm", tag:"V", tag_fr:"V",
     desc:"Traditional Moroccan mint tea, poured high for a light foam. Sweet, fresh, and made for sharing.",
-    story:"Mint tea is more than a drink at Darna — it’s a welcome. In our home, offering tea means “sit down, relax, you are family.” Every glass carries that tradition.",
-    cook:["Rinse green tea with a little boiling water.", "Add fresh mint leaves and sugar to the pot.", "Pour in boiling water and let it steep briefly.", "Pour from a height into glasses to create the signature foam."],
+    desc_fr:"Thé marocain traditionnel à la menthe, versé de haut pour créer une mousse légère. Sucré, frais et fait pour être partagé.",
+    story:"Mint tea is more than a drink at Darna — it’s a welcome. In our home, offering tea means ‘sit down, relax, you are family.’ Every glass carries that tradition.",
+    story_fr:"Le thé à la menthe est plus qu'une boisson chez Darna — c'est un accueil. Chez nous, offrir du thé signifie « assieds-toi, détends-toi, tu es de la famille ». Chaque verre porte cette tradition.",
+    cook:["Rinse green tea with a little boiling water.","Add fresh mint leaves and sugar to the pot.","Pour in boiling water and let it steep briefly.","Pour from a height into glasses to create the signature foam."],
+    cook_fr:["Rincez le thé vert avec un peu d'eau bouillante.","Ajoutez les feuilles de menthe fraîche et le sucre dans la théière.","Versez l'eau bouillante et laissez infuser brièvement.","Versez de haut dans les verres pour créer la mousse signature."],
+    prices:[{label:"Glass",label_fr:"Verre",people:"1 person",people_fr:"1 personne",price:10},{label:"Pot",label_fr:"Théière",people:"2 people",people_fr:"2 personnes",price:25},{label:"Family pot",label_fr:"Théière familiale",people:"4 people",people_fr:"4 personnes",price:45}],
     images:[
       "https://images.unsplash.com/photo-1571934811356-5cc061b6821f?auto=format&fit=crop&w=1200&q=80",
       "https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=1200&q=80",
@@ -779,9 +801,7 @@ const DISHES=[
       "https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?auto=format&fit=crop&w=1200&q=80"
     ]
   }
-];
-
-const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+];const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const wa=t=>`https://wa.me/${CONFIG.wa}${t?"?text="+encodeURIComponent(t):""}`;
 
 // Apply images
@@ -842,37 +862,80 @@ $$(".rv").forEach(e=>io.observe(e));
 const dy=String(new Date().getDay());
 $$("#hrs dd").forEach(d=>{if(d.dataset.d.includes(dy)){d.classList.add("t"); d.previousElementSibling.classList.add("t");}});
 
+// Language
+let LANG='en';
+const I18N={
+  en:{nav_book:"Book a table",home:"Home",story:"Our story",menu:"Menu",recipes:"Recipes",reviews:"Reviews",visit:"Visit",findus:"Find us",book_table:"Book a table",view_details:"View details",from:"From",prices:"Prices",story_behind:"The story behind it",how_to_cook:"How to cook it",order_dish:"Order this dish",back_menu:"Back to menu",dish_details:"Dish details",reserve:"Reservation",reserve_title:"Reserve a table",reserve_sub:"We’ll confirm on WhatsApp",send_request:"Send reservation request",ticket_ready:"Your ticket is ready.",view_ticket:"View ticket",all:"All",hearty:"Hearty",light:"Light",sweet:"Sweet",warm:"Warm",ask_price:"Ask for price",popular:"Popular pick"},
+  fr:{nav_book:"Réserver",home:"Accueil",story:"Notre histoire",menu:"Menu",recipes:"Recettes",reviews:"Avis",visit:"Visite",findus:"Nous trouver",book_table:"Réserver une table",view_details:"Voir le plat",from:"À partir de",prices:"Prix",story_behind:"L'histoire du plat",how_to_cook:"Comment le préparer",order_dish:"Commander ce plat",back_menu:"Retour au menu",dish_details:"Détails du plat",reserve:"Réservation",reserve_title:"Réserver une table",reserve_sub:"Confirmation via WhatsApp",send_request:"Envoyer la demande",ticket_ready:"Votre ticket est prêt.",view_ticket:"Voir le ticket",all:"Tout",hearty:"Copieux",light:"Léger",sweet:"Sucré",warm:"Chaud",ask_price:"Prix sur demande",popular:"Choix populaire"}
+};
+const t=k=> (I18N[LANG]&&I18N[LANG][k]) || I18N.en[k] || k;
+const dt=(d,field)=> LANG==='fr' ? (d[field+'_fr'] || d[field]) : d[field];
+
+function dishMeta(d){
+  const tag = dt(d,'tag');
+  const tagText = tag === "Popular" || tag === "Populaire" ? t('popular') : (tag || "");
+  const min = d.prices ? Math.min(...d.prices.map(p=>p.price)) : null;
+  const priceText = min ? `${t('from')} ${min} MAD` : t('ask_price');
+  return [priceText, tagText].filter(Boolean).join(" · ");
+}
+
+function renderPrices(d){
+  return `<div class="price-grid">${d.prices.map(p=>{
+    const label = dt(p,'label');
+    const people = dt(p,'people');
+    return `<div class="price-item"><span class="price-size">${label}</span><span class="price-people">${people}</span><strong class="price-val">${p.price} MAD</strong></div>`;
+  }).join('')}</div>`;
+}
+
 // Menu + mood filter
 const grid=$("#grid"), chips=$("#chips");
-function dishMeta(d){
-  const tagText = d.tag === "Popular" ? "Popular pick" : (d.tag || "");
-  return [d.price ? d.price + " MAD" : "Ask for price", tagText].filter(Boolean).join(" · ");
-}
 function draw(m){
-  chips.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.m===m)));
-  grid.replaceChildren(...DISHES.filter(d=>m==="all"||d.moods.split(" ").includes(m)).map((d,idx)=>{
+  const active = m || (chips.querySelector('button[aria-pressed="true"]')?.dataset.m) || 'all';
+  chips.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.m===active)));
+  grid.replaceChildren(...DISHES.filter(d=>active==="all"||d.moods.split(" ").includes(active)).map((d,idx)=>{
     const f=document.createElement("figure");
     f.className="card";
     f.style.animationDelay = (idx * 0.05) + "s";
     f.tabIndex = 0;
     f.setAttribute("role","button");
-    f.setAttribute("aria-label", `View details for ${d.name}`);
+    f.setAttribute("aria-label", `${t('view_details')} ${dt(d,'name')}`);
     f.innerHTML = `<div class="ph"><img alt="" loading="lazy"></div><figcaption><span class="name"></span><span class="meta"></span></figcaption>`;
     const img=$("img",f);
     img.src = CONFIG.images[d.image] || d.images[0];
-    img.alt = d.name;
+    img.alt = dt(d,'name');
     img.onerror=()=>{img.style.opacity=.25;};
-    $(".name",f).textContent=d.name;
+    $(".name",f).textContent=dt(d,'name');
     $(".meta",f).textContent=dishMeta(d);
     f.addEventListener("click", ()=>openDish(d));
     f.addEventListener("keydown", (e)=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); openDish(d); }});
     return f;
   }));
 }
-[["all","All"],["hearty","Hearty"],["light","Light"],["sweet","Sweet"],["warm","Warm"]].forEach(([k,l])=>{
-  const b=document.createElement("button"); b.textContent=l; b.dataset.m=k; b.onclick=()=>draw(k); chips.append(b);
-});
+const chipDefs=[["all","all"],["hearty","hearty"],["light","light"],["sweet","sweet"],["warm","warm"]];
+function buildChips(){ chips.replaceChildren(); chipDefs.forEach(([k,l])=>{ const b=document.createElement("button"); b.textContent=t(l); b.dataset.m=k; b.onclick=()=>draw(k); chips.append(b); }); }
+buildChips();
 draw("all");
+function applyLang(){
+  document.documentElement.lang = LANG;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{ const k=el.getAttribute('data-i18n'); if(I18N[LANG][k]) el.textContent=I18N[LANG][k]; });
+  const lt=document.getElementById('langToggle'); if(lt) lt.textContent = LANG==='en' ? 'FR' : 'EN';
+  // chips
+  buildChips(); draw();
+  // dish modal labels
+  const dBadge=document.querySelector('#dishModal .badge'); if(dBadge) dBadge.textContent=t('dish_details');
+  const back=document.getElementById('dishBack'); if(back) back.textContent=t('back_menu');
+  const order=document.getElementById('dishOrder'); if(order && !order.href.includes('wa.me')){} 
+  // reserve
+  const okBtn=document.querySelector('#rf button[type=submit]'); if(okBtn) okBtn.textContent=t('send_request');
+  const resBadge=document.querySelector('#reserve .badge'); if(resBadge) resBadge.textContent=t('reserve');
+  const resH=document.querySelector('#reserve h2'); if(resH) resH.textContent=t('reserve_title');
+  const resSub=document.querySelector('#reserve .script'); if(resSub) resSub.textContent=t('reserve_sub');
+  // hero/menu buttons
+  const heroBook=document.querySelector('.hero .btn.btn-hero'); if(heroBook) heroBook.textContent=t('book_table');
+  const heroMenu=document.querySelector('.hero .btn.btn-hero.ghost'); if(heroMenu) heroMenu.textContent = LANG==='fr' ? 'Voir le menu' : 'Explore the menu';
+}
+document.getElementById('langToggle').addEventListener('click', ()=>{ LANG = LANG==='en' ? 'fr' : 'en'; applyLang(); });
+
 
 // Carousel
 const rail=$("#rail");
@@ -893,24 +956,39 @@ function setDishImage(src,alt,btn){
 }
 function openDish(d){
   lastDishTrigger=document.activeElement;
-  dishTitle.textContent=d.name;
+  dishTitle.textContent=dt(d,'name');
   dishMetaEl.textContent=dishMeta(d);
-  dishDesc.textContent=d.desc;
-  dishStory.textContent=d.story;
-  dishSteps.replaceChildren(...d.cook.map(step=>{ const li=document.createElement("li"); li.textContent=step; return li; }));
-  dishOrder.href=wa(`Hello Darna, I’d like to order: ${d.name}`);
+  dishDesc.textContent=dt(d,'desc');
+  dishStory.textContent=dt(d,'story');
+  const steps = LANG==='fr' ? (d.cook_fr||d.cook) : d.cook;
+  dishSteps.replaceChildren(...steps.map(step=>{ const li=document.createElement("li"); li.textContent=step; return li; }));
+  // prices
+  let pricesWrap = document.getElementById('dishPrices');
+  if(!pricesWrap){
+    pricesWrap = document.createElement('div');
+    pricesWrap.id='dishPrices';
+    pricesWrap.className='dish-block';
+    dishSteps.parentElement.after(pricesWrap);
+  }
+  pricesWrap.innerHTML = `<h3>${t('prices')}</h3>${renderPrices(d)}`;
+  // update labels
+  const storyH = dishStory.previousElementSibling; if(storyH) storyH.textContent=t('story_behind');
+  const cookH = dishSteps.previousElementSibling; if(cookH) cookH.textContent=t('how_to_cook');
+  dishOrder.textContent=t('order_dish');
+  $("#dishBack").textContent=t('back_menu');
+  dishOrder.href=wa(`Hello Darna, I’d like to order: ${dt(d,'name')} (${t('from')} ${Math.min(...d.prices.map(p=>p.price))} MAD)`);
   dishThumbs.replaceChildren(...d.images.map((src,i)=>{
     const b=document.createElement("button");
     b.type="button";
-    b.setAttribute("aria-label",`Show image ${i+1} for ${d.name}`);
+    b.setAttribute("aria-label",`Show image ${i+1} for ${dt(d,'name')}`);
     b.innerHTML=`<img alt="" loading="lazy">`;
-    const im=$("img",b); im.src=src; im.alt=d.name+" photo "+(i+1);
-    b.onclick=()=>setDishImage(src, d.name, b);
+    const im=$("img",b); im.src=src; im.alt=dt(d,'name')+" photo "+(i+1);
+    b.onclick=()=>setDishImage(src, dt(d,'name'), b);
     if(i===0) b.classList.add("active");
     return b;
   }));
   dishHero.src=d.images[0];
-  dishHero.alt=d.name;
+  dishHero.alt=dt(d,'name');
   dishHero.style.opacity="1";
   dishModal.hidden=false;
   dishModal.scrollTop=0;
