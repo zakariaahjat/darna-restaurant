@@ -166,10 +166,11 @@ form button:active{transform:translateY(0)}
 .fc a:hover{color:#6a5230;transform:translateX(4px)}.fc p{opacity:.78;font-size:.8rem;line-height:1.9}
 .fb{position:relative;z-index:2;max-width:1100px;margin:1.4rem auto 0;display:flex;justify-content:space-between;font-size:.75rem;color:var(--cream);opacity:.85}
 .word{position:relative;z-index:2;font:700 clamp(4rem,23vw,21rem)/.8 "Cormorant Garamond",serif;text-transform:uppercase;text-align:center;color:var(--cream);white-space:nowrap;margin:1.8rem -2vw -.12em;opacity:.92;user-select:none}
-.fab{position:fixed;right:1.2rem;bottom:1.2rem;z-index:50;display:flex;gap:.6rem}
-.fab a{padding:.8rem 1.3rem;font-size:.78rem;font-weight:600;text-decoration:none;background:var(--cream);color:var(--em);box-shadow:0 8px 24px rgba(0,0,0,.3);transition:all .3s var(--ease);letter-spacing:.02em}
+.fab{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom));z-index:50;display:flex;gap:.6rem}
+.fab a{padding:.85rem 1.25rem;font-size:.78rem;font-weight:600;text-decoration:none;background:var(--cream);color:var(--em);box-shadow:0 8px 24px rgba(0,0,0,.3);transition:all .3s var(--ease);letter-spacing:.02em;border-radius:2px}
 .fab a:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,0,0,.35)}
 .fab a+a{background:var(--gold)}.fab a+a:hover{background:var(--gold2)}
+body.modal-open .fab{opacity:0;pointer-events:none;transform:translateY(16px)}
 
 /* dish modal */
 .dish-modal{position:fixed;inset:0;z-index:110;display:grid;place-items:center;padding:clamp(.75rem,2vw,1.5rem);background:rgba(10,10,9,.78);backdrop-filter:blur(8px);overflow-y:auto}
@@ -231,38 +232,49 @@ form button:active{transform:translateY(0)}
 .center .divider{margin:1.2rem auto 0}
 
 @media(max-width:960px){
+  .nav{padding:1rem var(--pad)}
+  .nav.solid,.nav.menu-open{background:rgba(10,10,9,.97);padding-block:.8rem}
   .burger{display:inline-flex;flex-direction:column;justify-content:center;align-items:center;gap:5px}
   .burger span{margin:0}
   .menu{
     position:fixed;inset:0;
-    flex-direction:column;justify-content:flex-start;align-items:center;gap:.35rem;
-    background:rgba(10,10,9,.97);
-    font-size:1.05rem;
-    transform:translateX(100%);
+    display:flex;
+    flex-direction:column;justify-content:flex-start;align-items:center;gap:0;
+    background:rgba(10,10,9,.98);
+    font-size:1.02rem;
+    transform:translate3d(100%,0,0);
     opacity:0;
+    visibility:hidden;
     pointer-events:none;
-    transition:transform .4s var(--ease), opacity .3s ease;
+    transition:transform .4s var(--ease), opacity .3s ease, visibility 0s linear .4s;
     backdrop-filter:blur(12px);
-    padding:calc(5.8rem + env(safe-area-inset-top)) 1.5rem 2.5rem;
+    padding:calc(6.2rem + env(safe-area-inset-top)) 1.5rem calc(2rem + env(safe-area-inset-bottom));
     overflow-y:auto;
     -webkit-overflow-scrolling:touch;
+    z-index:4;
   }
-  .menu.open{transform:none;opacity:1;pointer-events:auto}
-  .menu a{
+  .menu.open{
+    transform:translate3d(0,0,0);
     opacity:1;
-    padding:.85rem 0;
+    visibility:visible;
+    pointer-events:auto;
+    transition:transform .4s var(--ease), opacity .3s ease, visibility 0s linear 0s;
+  }
+  .menu a{
+    display:block;
+    opacity:1;
+    padding:1rem 0;
     font-weight:400;
     letter-spacing:.02em;
-    width:min(100%, 320px);
+    width:min(100%, 340px);
     text-align:center;
     border-bottom:1px solid rgba(248,245,237,.08);
   }
-  .menu a:last-child{border-bottom:0}
-  .menu a::after{display:none}
   .menu a:hover{color:var(--gold)}
+  .menu a::after{display:none}
   .mobile-book{
     display:inline-block;
-    margin-top:1.2rem;
+    margin-top:1.4rem;
     padding:1rem 1.8rem;
     background:var(--gold);
     color:var(--em) !important;
@@ -270,14 +282,17 @@ form button:active{transform:translateY(0)}
     font-size:.85rem;
     letter-spacing:.04em;
     border:1px solid var(--gold);
-    width:min(100%, 320px);
+    width:min(100%, 340px);
     text-align:center;
+    border-bottom:1px solid var(--gold);
     transition:transform .3s,background .3s,box-shadow .3s;
   }
   .mobile-book:hover{transform:translateY(-2px);background:var(--gold2)}
   .book.nav-book{display:none}
-  .hero .side{position:static;text-align:left;margin:1.8rem 0 0;max-width:420px}
-  .hero .cta{position:static;margin-top:1.8rem;flex-wrap:wrap}
+  .hero{min-height:88svh;padding:6.5rem var(--pad) 2.5rem;justify-content:flex-end}
+  .hero>img{object-position:center 40%}
+  .hero .side{position:static;text-align:left;margin:1.4rem 0 0;max-width:420px}
+  .hero .cta{position:static;margin-top:1.6rem;flex-wrap:wrap}
   .scroll-hint{display:none}
   .hero::after{display:none}
   .story,.two,.rec .wrap,.res-grid{grid-template-columns:1fr}
@@ -287,8 +302,10 @@ form button:active{transform:translateY(0)}
 }
 @media(max-width:560px){
   .strip .wrap,.fc,.r2{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr;gap:.7rem}
-  .fab{left:1rem;right:1rem}.fab a{flex:1;text-align:center}
-  body{padding-bottom:4.5rem}.fb{flex-direction:column;gap:.4rem;text-align:center}
+  .fab{left:1rem;right:1rem;bottom:calc(.85rem + env(safe-area-inset-bottom));gap:.65rem}
+  .fab a{flex:1;text-align:center;padding:.9rem 1rem}
+  body{padding-bottom:calc(5.2rem + env(safe-area-inset-bottom))}
+  .fb{flex-direction:column;gap:.4rem;text-align:center}
   .hero .cta{flex-direction:column;align-items:flex-start}
   .btn-hero{width:100%;max-width:280px;text-align:center}
   .head{flex-direction:column;align-items:flex-start}
@@ -665,23 +682,33 @@ $("#gl").href=CONFIG.google; $("#ig").href=CONFIG.instagram;
 // Nav behavior
 const nav=$("#nav"), menu=$("#menu"), bg=$("#burger"), heroImg=$(".hero>img");
 const sc=()=>{
-  nav.classList.toggle("solid",scrollY>40);
+  nav.classList.toggle("solid", scrollY>40 || menu.classList.contains("open"));
   if(heroImg && scrollY<innerHeight && !matchMedia("(prefers-reduced-motion:reduce)").matches){
     heroImg.style.transform=`scale(1.06) translateY(${scrollY*.12}px)`;
   }
 };
 addEventListener("scroll",sc,{passive:true}); sc();
 
+const syncLock=()=>{
+  const dishOpen = !!(document.getElementById('dishModal') && !document.getElementById('dishModal').hidden);
+  const lbOpen = !!(document.getElementById('lb') && !document.getElementById('lb').hidden);
+  const locked = menu.classList.contains('open') || dishOpen || lbOpen;
+  document.body.style.overflow = locked ? 'hidden' : '';
+  document.body.classList.toggle('modal-open', dishOpen || lbOpen);
+};
 const tg=o=>{
   menu.classList.toggle("open",o);
   bg.classList.toggle("open",o);
+  nav.classList.toggle("menu-open",o);
   bg.setAttribute("aria-expanded",String(o));
   bg.setAttribute("aria-label", o ? "Close menu" : "Open menu");
-  document.body.style.overflow=o?"hidden":"";
+  nav.classList.toggle("solid", scrollY>40 || o);
+  syncLock();
 };
 bg.onclick=()=>tg(!menu.classList.contains("open"));
 $$("a",menu).forEach(a=>a.addEventListener("click",()=>tg(false)));
 addEventListener("resize",()=>{ if(window.innerWidth>960 && menu.classList.contains("open")) tg(false); });
+document.addEventListener("click",(e)=>{ if(menu.classList.contains("open") && !menu.contains(e.target) && !bg.contains(e.target)) tg(false); });
 
 // Reveal on scroll
 const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in"); io.unobserve(x.target);}}),{threshold:.12});
@@ -762,13 +789,13 @@ function openDish(d){
   dishHero.alt=d.name;
   dishHero.style.opacity="1";
   dishModal.hidden=false;
-  document.body.style.overflow="hidden";
   dishModal.scrollTop=0;
+  syncLock();
   $("#dishClose").focus({preventScroll:true});
 }
 function closeDish(){
   dishModal.hidden=true;
-  document.body.style.overflow="";
+  syncLock();
   if(lastDishTrigger && lastDishTrigger.focus) lastDishTrigger.focus();
 }
 $("#dishClose").onclick=closeDish;
@@ -784,10 +811,10 @@ document.addEventListener("click",e=>{
   L=$$("img[data-lb]").filter(x=>x.offsetParent !== null);
   const idx=L.indexOf(i);
   from=i; show(idx>-1?idx:0);
-  lb.hidden=false; document.body.style.overflow="hidden";
+  lb.hidden=false; syncLock();
   $(".x",lb).focus();
 });
-const cl=()=>{ lb.hidden=true; document.body.style.overflow=""; if(from && from.focus) from.focus(); };
+const cl=()=>{ lb.hidden=true; syncLock(); if(from && from.focus) from.focus(); };
 $(".x",lb).onclick=cl; $(".p",lb).onclick=()=>show(c-1); $(".n",lb).onclick=()=>show(c+1);
 lb.onclick=e=>{ if(e.target===lb) cl(); };
 addEventListener("keydown",e=>{
