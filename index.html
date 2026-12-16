@@ -1212,6 +1212,24 @@ $("#ticketClose").onclick=closeTicket;
 $("#ticketPrint").onclick=()=>window.print();
 ticketModal.addEventListener("click",e=>{ if(e.target===ticketModal) closeTicket(); });
 
+async function sendWhatsappNotification(data){
+  try{
+    const res=await fetch("/api/notify",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify(data)
+    });
+    if(!res.ok){
+      console.warn("Automatic WhatsApp notification was not sent.",await res.text().catch(()=>""));
+      return false;
+    }
+    return true;
+  }catch(err){
+    console.warn("Automatic WhatsApp notification is unavailable:",err);
+    return false;
+  }
+}
+
 async function sendReservationEmail(data){
   if(!CONFIG.web3formsKey){
     console.warn("Web3Forms access key is not configured. Add CONFIG.web3formsKey in index.html.");
@@ -1256,7 +1274,10 @@ f.onsubmit=async e=>{
   const data={ ref:makeRef(), name:f.name.value.trim(), phone:f.phone.value.trim(), email:f.email.value.trim(), date:d, time:f.time.value, guests:f.g.value };
   okEl.textContent=t('sending_email');
   btn.disabled=true;
-  const sent=await sendReservationEmail(data);
+  const emailPromise=sendReservationEmail(data);
+  const waPromise=sendWhatsappNotification(data);
+  const sent=await emailPromise;
+  await waPromise;
   btn.disabled=false;
   const status = sent===null ? t('ticket_ready') : (sent ? t('email_sent') : t('email_failed'));
   okEl.innerHTML = `${status} <button type="button" class="ticket-link" id="openTicketLink">${t('view_ticket')}</button>`;
