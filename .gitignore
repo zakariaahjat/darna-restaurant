@@ -1,0 +1,6 @@
+/vendor/
+.env
+.env.*.local
+/backend/logs/
+*.log
+.DS_Store

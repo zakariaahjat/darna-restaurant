@@ -219,6 +219,8 @@ h3{font-weight:400;font-size:1.3rem;margin-top:2.2rem;letter-spacing:.01em}
 .contact-line{margin-top:1.8rem;display:flex;align-items:center;gap:1rem;font-size:.85rem}
 .contact-line .dot{width:6px;height:6px;background:var(--gold);border-radius:50%;flex:none;box-shadow:0 0 0 6px rgba(197,164,109,.12)}
 form label{display:block;margin-top:1rem;font-size:.78rem;letter-spacing:.03em;color:rgba(244,236,223,.85)}
+form label.wa-consent{display:flex;align-items:center;gap:.6rem;font-size:.72rem;line-height:1.5;cursor:pointer}
+form label.wa-consent input{width:16px;height:16px;accent-color:var(--gold);flex:none}
 form input,form select{display:block;width:100%;margin-top:.45rem;padding:.85rem 1rem;font:inherit;color:var(--cream);background:rgba(248,245,237,.05);border:1px solid rgba(248,245,237,.25);border-radius:0;color-scheme:dark;transition:border-color .3s,box-shadow .3s,background .3s}
 form input:hover,form select:hover{border-color:rgba(248,245,237,.45)}
 form input:focus,form select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 4px rgba(197,164,109,.12);background:rgba(248,245,237,.08)}
@@ -689,6 +691,8 @@ body.modal-open .fab{opacity:0;pointer-events:none;transform:translateY(16px)}
         <label><span data-i18n="label_time">Time</span><input type="time" name="time" value="20:00"><small class="err"></small></label>
       </div>
       <label><span data-i18n="label_guests">Guests</span><select name="g"></select></label>
+      <label class="wa-consent"><input type="checkbox" name="whatsapp_consent"><span data-i18n="wa_consent">Receive my booking confirmation on WhatsApp (optional)</span></label>
+      <input type="hidden" name="csrf_token" id="csrfToken" value="">
       <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
       <button type="submit" data-i18n="send_request">Send reservation request</button>
       <p class="ok" id="ok" role="status" aria-live="polite"></p>
@@ -803,9 +807,7 @@ body.modal-open .fab{opacity:0;pointer-events:none;transform:translateY(16px)}
 /* CONFIG: edit contact details and photos here. */
 const CONFIG={
   phone:"+212 6 51 36 03 73", tel:"+212651360373", wa:"212651360373",
-  // Web3Forms access key (tied to the email that receives reservations).
-  // Get it free at https://web3forms.com/ and paste it here.
-  web3formsKey:"04d7e0c2-dd13-49d2-a1e8-823af3c5dad1",
+  // Reservations are handled by api/reservations.php (MySQL + PHPMailer + Meta WhatsApp Cloud API).
   maps:"https://www.google.com/maps/search/?api=1&query=Darna+restaurant",
   mapQuery:"Darna restaurant",
   google:"#", instagram:"#",
@@ -1140,7 +1142,7 @@ const I18N={
     visit_badge:"Visit us",visit_title:"Not on the menu? We’ll cook it for you",visit_script:"Our place, our table",visit_p1:"Tell us the dish you have in mind. If we don’t have it, we’ll prepare it for you on order with the same care as everything else we serve.",visit_p2:"Come and see us, enjoy the atmosphere, and let us make you feel at home.",order_wa:"Order on WhatsApp",get_directions:"Get directions",
     findus_badge:"Find us",findus_title:"Come visit Darna",findus_script:"Easy to find, hard to forget",findus_text:"Find us on Google Maps and come straight to our table. Tap the button for directions.",label_restaurant:"Restaurant",label_phone:"Phone",label_hours:"Hours",open_maps:"Open in Google Maps",our_location:"Our location",hours_summary:"Mon–Thu 12:00–23:00 · Fri–Sat 12:00–00:00 · Sun 12:00–22:00",
     reviews_badge:"Reviews",reviews_title:"What our guests say",reviews_script:"Loved by our guests",rev1:"The lamb tagine tasted like my grandmother’s kitchen. Warm, generous, and unforgettable.",rev2:"Warm welcome, fair prices, and the best mint tea. We felt at home from the first minute.",rev3:"Our takeaway couscous was still hot when we got home. Everything was fresh and delicious.",rev4:"The grilled platter was perfect and the service was so kind. We’ll definitely come back with friends.",see_google:"See our reviews on Google",follow_ig:"Follow us on Instagram",
-    reserve_badge:"Reservation",reserve_title:"Reserve a table",reserve_script:"We’ll confirm on WhatsApp and email",reserve_text:"Send your request and we will confirm your table as quickly as possible. For special occasions or larger groups, feel free to call us directly.",call_us:"Call us on",label_name:"Name",label_phone_field:"Phone",label_email:"Email",label_date:"Date",label_time:"Time",label_guests:"Guests",ph_name:"Your full name",ph_phone:"06 00 00 00 00",ph_email:"you@example.com",phone_err:"Please enter a valid phone number.",email_err:"Please enter a valid email address.",send_request:"Send reservation request",sending_email:"Sending reservation...",email_sent:"Reservation sent to email.",email_failed:"Could not send email. Please call or WhatsApp us.",ticket_ready:"Reservation request received.",view_ticket:"View ticket",
+    reserve_badge:"Reservation",reserve_title:"Reserve a table",reserve_script:"We’ll confirm on WhatsApp and email",reserve_text:"Send your request and we will confirm your table as quickly as possible. For special occasions or larger groups, feel free to call us directly.",call_us:"Call us on",label_name:"Name",label_phone_field:"Phone",label_email:"Email",label_date:"Date",label_time:"Time",label_guests:"Guests",ph_name:"Your full name",ph_phone:"06 00 00 00 00",ph_email:"you@example.com",phone_err:"Please enter a valid phone number.",email_err:"Please enter a valid email address.",send_request:"Send reservation request",sending_email:"Sending reservation...",email_sent:"Reservation sent to email.",email_failed:"Could not send email. Please call or WhatsApp us.",wa_consent:"Receive my booking confirmation on WhatsApp (optional)",booking_saved:"Reservation saved. A confirmation email has been sent.",booking_saved_partial:"Reservation saved. Confirmation email could not be sent; we will contact you shortly.",ticket_ready:"Reservation request received.",view_ticket:"View ticket",
     footer_links:"Quick links",footer_visit:"Visit",footer_contact:"Contact",copyright:"© 2026 Darna. All rights reserved.",call:"Call",
     ticket_eyebrow:"Reservation Ticket",ticket_sub:"A family restaurant, a family table",ticket_badge:"Confirmed request",ticket_name:"Guest name",ticket_ref:"Reservation ref",ticket_phone:"Guest phone",ticket_email:"Guest email",ticket_date:"Date",ticket_time:"Time",ticket_guests:"Guests",ticket_status:"Status",ticket_pending:"Pending confirmation on WhatsApp",ticket_tagline:"Moroccan home cooking",ticket_note:"Please show this ticket when you arrive. Final confirmation will be sent by WhatsApp.",ticket_print:"Print / Save ticket",ticket_send_wa:"Send on WhatsApp",
     all:"All",hearty:"Hearty",light:"Light",sweet:"Sweet",warm:"Warm",ask_price:"Ask for price",popular:"Popular pick",
@@ -1156,7 +1158,8 @@ const I18N={
     visit_badge:"Visitez-nous",visit_title:"Pas au menu ? Nous le cuisinons pour vous",visit_script:"Chez nous, notre table",visit_p1:"Dites-nous le plat que vous souhaitez. Si nous ne l'avons pas, nous le préparerons sur commande avec le même soin que tout le reste.",visit_p2:"Venez nous voir, profitez de l'ambiance et laissez-nous vous faire sentir comme chez vous.",order_wa:"Commander sur WhatsApp",get_directions:"Itinéraire",
     findus_badge:"Nous trouver",findus_title:"Venez chez Darna",findus_script:"Facile à trouver, difficile à oublier",findus_text:"Trouvez-nous sur Google Maps et venez directement à notre table. Appuyez sur le bouton pour l'itinéraire.",label_restaurant:"Restaurant",label_phone:"Téléphone",label_hours:"Horaires",open_maps:"Ouvrir dans Google Maps",our_location:"Notre emplacement",hours_summary:"Lun–Jeu 12:00–23:00 · Ven–Sam 12:00–00:00 · Dim 12:00–22:00",
     reviews_badge:"Avis",reviews_title:"Ce que disent nos clients",reviews_script:"Aimé par nos clients",rev1:"Le tajine d'agneau avait le goût de la cuisine de ma grand-mère. Chaleureux, généreux et inoubliable.",rev2:"Accueil chaleureux, prix justes et le meilleur thé à la menthe. On s'est senti chez nous dès la première minute.",rev3:"Notre couscous à emporter était encore chaud en arrivant à la maison. Tout était frais et délicieux.",rev4:"Le plateau grillé était parfait et le service très gentil. Nous reviendrons sûrement avec des amis.",see_google:"Voir nos avis sur Google",follow_ig:"Suivez-nous sur Instagram",
-    reserve_badge:"Réservation",reserve_title:"Réserver une table",reserve_script:"Nous confirmerons sur WhatsApp et par e-mail",reserve_text:"Envoyez votre demande et nous confirmerons votre table le plus vite possible. Pour les occasions spéciales ou les grands groupes, appelez-nous directement.",call_us:"Appelez-nous au",label_name:"Nom",label_phone_field:"Téléphone",label_email:"E-mail",label_date:"Date",label_time:"Heure",label_guests:"Personnes",ph_name:"Votre nom complet",ph_phone:"06 00 00 00 00",ph_email:"vous@exemple.com",phone_err:"Veuillez entrer un numéro de téléphone valide.",email_err:"Veuillez entrer une adresse e-mail valide.",send_request:"Envoyer la demande",sending_email:"Envoi de la réservation...",email_sent:"Réservation envoyée par e-mail.",email_failed:"Impossible d'envoyer l'e-mail. Appelez-nous ou écrivez-nous sur WhatsApp.",ticket_ready:"Demande de réservation reçue.",view_ticket:"Voir le ticket",
+    reserve_badge:"Réservation",reserve_title:"Réserver une table",reserve_script:"Nous confirmerons sur WhatsApp et par e-mail",reserve_text:"Envoyez votre demande et nous confirmerons votre table le plus vite possible. Pour les occasions spéciales ou les grands groupes, appelez-nous directement.",call_us:"Appelez-nous au",label_name:"Nom",label_phone_field:"Téléphone",label_email:"E-mail",label_date:"Date",label_time:"Heure",label_guests:"Personnes",ph_name:"Votre nom complet",ph_phone:"06 00 00 00 00",ph_email:"vous@exemple.com",phone_err:"Veuillez entrer un numéro de téléphone valide.",email_err:"Veuillez entrer une adresse e-mail valide.",send_request:"Envoyer la demande",sending_email:"Envoi de la réservation...",email_sent:"Réservation envoyée par e-mail.",email_failed:"Impossible d'envoyer l'e-mail. Appelez-nous ou écrivez-nous sur WhatsApp.",wa_consent:"Recevoir ma confirmation de réservation sur WhatsApp (facultatif)",booking_saved:"Réservation enregistrée. Un e-mail de confirmation a été envoyé.",booking_saved_partial:"Réservation enregistrée. L'e-mail de confirmation n'a pas pu être envoyé ; nous vous contacterons bientôt.",ticket_ready:"Demande de réservation reçue.",view_ticket:"Voir le ticket",
+    __unused_fr_tail:" écrivez-nous sur WhatsApp.",ticket_ready:"Demande de réservation reçue.",view_ticket:"Voir le ticket",
     footer_links:"Liens rapides",footer_visit:"Visite",footer_contact:"Contact",copyright:"© 2026 Darna. Tous droits réservés.",call:"Appeler",
     ticket_eyebrow:"Ticket de réservation",ticket_sub:"Un restaurant familial, une table familiale",ticket_badge:"Demande confirmée",ticket_name:"Nom du client",ticket_ref:"Référence",ticket_phone:"Téléphone du client",ticket_email:"E-mail du client",ticket_date:"Date",ticket_time:"Heure",ticket_guests:"Personnes",ticket_status:"Statut",ticket_pending:"Confirmation en attente sur WhatsApp",ticket_tagline:"Cuisine marocaine maison",ticket_note:"Veuillez présenter ce ticket à votre arrivée. La confirmation finale sera envoyée par WhatsApp.",ticket_print:"Imprimer / Enregistrer",ticket_send_wa:"Envoyer sur WhatsApp",
     all:"Tout",hearty:"Copieux",light:"Léger",sweet:"Sucré",warm:"Chaud",ask_price:"Prix sur demande",popular:"Choix populaire",
@@ -1438,78 +1441,96 @@ $("#ticketClose").onclick=closeTicket;
 $("#ticketPrint").onclick=()=>window.print();
 ticketModal.addEventListener("click",e=>{ if(e.target===ticketModal) closeTicket(); });
 
-async function sendWhatsappNotification(data){
+let csrfToken="";
+async function loadCsrfToken(){
   try{
-    const res=await fetch("/api/notify",{
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
-      body:JSON.stringify(data)
-    });
-    if(!res.ok){
-      console.warn("Automatic WhatsApp notification was not sent.",await res.text().catch(()=>""));
-      return false;
-    }
-    return true;
-  }catch(err){
-    console.warn("Automatic WhatsApp notification is unavailable:",err);
-    return false;
-  }
-}
-
-async function sendReservationEmail(data){
-  if(!CONFIG.web3formsKey){
-    console.warn("Web3Forms access key is not configured. Add CONFIG.web3formsKey in index.html.");
-    return null;
-  }
-  const payload={
-    access_key:CONFIG.web3formsKey,
-    from_name:"Darna Website",
-    subject:`New reservation - ${data.name} - ${data.date}`,
-    name:data.name,
-    email:data.email,
-    replyto:data.email,
-    phone:data.phone,
-    reservation_ref:data.ref,
-    date:data.date,
-    time:data.time,
-    guests:data.guests,
-    botcheck:f.botcheck && f.botcheck.checked ? "on" : "",
-    message:`New reservation request\nRef: ${data.ref}\nName: ${data.name}\nPhone: ${data.phone}\nEmail: ${data.email}\nDate: ${data.date}\nTime: ${data.time}\nGuests: ${data.guests}`
-  };
-  try{
-    const res=await fetch("https://api.web3forms.com/submit",{
-      method:"POST",
-      headers:{"Content-Type":"application/json","Accept":"application/json"},
-      body:JSON.stringify(payload)
-    });
+    const res=await fetch("/api/csrf-token.php",{cache:"no-store"});
     const json=await res.json().catch(()=>({}));
-    return res.ok && json.success===true;
+    csrfToken=json.csrf_token||"";
+    const field=document.getElementById("csrfToken");
+    if(field) field.value=csrfToken;
   }catch(err){
-    console.error("Reservation email failed:",err);
-    return false;
+    console.warn("Could not load reservation security token:",err);
   }
 }
+loadCsrfToken();
 
+function formatReservationDate(value){
+  if(!value) return "";
+  const locale=LANG==='fr'?'fr-FR':'en-GB';
+  return new Date(value+"T12:00").toLocaleDateString(locale,{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+}
+
+let submitting=false;
 f.onsubmit=async e=>{
   e.preventDefault();
   const okEl=$("#ok"), btn=f.querySelector("button[type=submit]");
+  if(submitting) return;
   okEl.textContent="";
   if(!ok()){ const bad=f.querySelector("[aria-invalid=true]"); if(bad) bad.focus(); return; }
-  const locale = LANG==='fr' ? 'fr-FR' : 'en-GB';
-  const d=new Date(f.date.value+"T12:00").toLocaleDateString(locale,{weekday:"long",day:"numeric",month:"long",year:"numeric"});
-  const data={ ref:makeRef(), name:f.name.value.trim(), phone:f.phone.value.trim(), email:f.email.value.trim(), date:d, time:f.time.value, guests:f.g.value };
-  okEl.textContent=t('sending_email');
+  if(!csrfToken){ await loadCsrfToken(); }
+  if(!csrfToken){
+    okEl.textContent=LANG==='fr'?"Impossible de charger le formulaire. Veuillez rafraîchir la page.":"Could not load the reservation form. Please refresh the page.";
+    return;
+  }
+
+  submitting=true;
   btn.disabled=true;
-  const emailPromise=sendReservationEmail(data);
-  const waPromise=sendWhatsappNotification(data);
-  const sent=await emailPromise;
-  await waPromise;
-  btn.disabled=false;
-  const status = sent===null ? t('ticket_ready') : (sent ? t('email_sent') : t('email_failed'));
-  okEl.innerHTML = `${status} <button type="button" class="ticket-link" id="openTicketLink">${t('view_ticket')}</button>`;
-  const link=$("#openTicketLink");
-  if(link) link.onclick=()=>openTicket(data);
-  openTicket(data);
+  okEl.textContent=t('sending_email');
+
+  try{
+    const payload={
+      csrf_token:csrfToken,
+      name:f.name.value.trim(),
+      phone:f.phone.value.trim(),
+      email:f.email.value.trim(),
+      date:f.date.value,
+      time:f.time.value,
+      guests:f.g.value,
+      message:"",
+      language:LANG,
+      whatsapp_consent:f.whatsapp_consent.checked ? "1" : "",
+      botcheck:f.botcheck && f.botcheck.checked ? "on" : ""
+    };
+
+    const res=await fetch("/api/reservations.php",{
+      method:"POST",
+      headers:{"Content-Type":"application/json","Accept":"application/json","X-CSRF-Token":csrfToken},
+      body:JSON.stringify(payload)
+    });
+    const json=await res.json().catch(()=>({}));
+    if(!res.ok || !json.ok){
+      throw new Error(json.error || `Reservation failed (${res.status})`);
+    }
+
+    const r=json.reservation;
+    const data={
+      ref:r.reference,
+      name:r.full_name,
+      phone:r.phone,
+      email:r.email,
+      date:formatReservationDate(r.date),
+      time:r.time,
+      guests:String(r.guests)
+    };
+
+    const emailOk = json.notifications?.customer_email?.status === 'success';
+    const status = emailOk ? t('booking_saved') : t('booking_saved_partial');
+    okEl.innerHTML = `${status} <button type="button" class="ticket-link" id="openTicketLink">${t('view_ticket')}</button>`;
+    const link=$("#openTicketLink");
+    if(link) link.onclick=()=>openTicket(data);
+    f.reset();
+    if(f.time) f.time.value="20:00";
+    if(f.g) f.g.value=2;
+    await loadCsrfToken();
+    openTicket(data);
+  }catch(err){
+    console.error("Reservation request failed:",err);
+    okEl.textContent=(err && err.message) ? err.message : (LANG==='fr'?"Une erreur est survenue. Veuillez réessayer ou nous appeler.":"Something went wrong. Please try again or call us.");
+  }finally{
+    submitting=false;
+    btn.disabled=false;
+  }
 };
 </script>
 </body></html>

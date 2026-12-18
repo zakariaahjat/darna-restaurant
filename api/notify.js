@@ -1,3 +1,7 @@
+// DEPRECATED: This old Twilio-based Vercel function is no longer used by the website.
+// Reservation notifications are handled by api/reservations.php via the PHP backend.
+// Kept only for reference/backwards compatibility; do not configure or deploy it.
+//
 // Vercel serverless function: sends an automatic WhatsApp notification to the owner.
 // Add these environment variables in Vercel -> Project -> Settings -> Environment Variables:
 //   TWILIO_ACCOUNT_SID=ACxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
